@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 1 check fixture</title>
+<meta name="description" content="Test page that exercises the five Phase 1 checks: contrast, tap targets, image dimensions, render-blocking scripts and lazy loading.">
+<script src="https://cdn.example.invalid/blocking-one.js"></script>
+<script src="https://cdn.example.invalid/blocking-two.js"></script>
+<script src="https://cdn.example.invalid/deferred.js" defer></script>
+<script type="module" src="https://cdn.example.invalid/module.js"></script>
+<style>
+  body{font:16px Arial,sans-serif;color:#222;background:#fff}
+  .pale{color:#999}                       /* 2.85:1 on white: fails 4.5:1 */
+  .big{color:#888;font-size:28px}         /* 3.54:1, large text: passes 3:1 */
+  .dark-panel{background:#123}            /* white on navy: passes */
+  .dark-panel p{color:#fff}
+  .ratio{aspect-ratio:16/9;width:100%}
+  .tiny{display:inline-block;width:14px;height:14px;background:#123}
+  .big-btn{min-width:44px;min-height:44px}
+</style>
+</head>
+<body>
+<h1>Phase 1 fixture</h1>
+<p class="pale">This pale grey sentence fails contrast.</p>
+<p class="big">Large grey heading-sized text</p>
+<div class="dark-panel"><p>White text on a dark panel</p></div>
+<p>Read the <a href="/guide">full guide</a> for details, an inline link inside a sentence.</p>
+<a href="/tiny" aria-label="Tiny icon link"><span class="tiny"></span></a>
+<button class="big-btn">Large button</button>
+<img src="a.jpg" alt="One" width="400" height="300">
+<img src="b.jpg" alt="Two" class="ratio">
+<img src="c.jpg" alt="Three">
+<img src="d.jpg" alt="Four" loading="lazy" width="10" height="10">
+</body>
+</html>

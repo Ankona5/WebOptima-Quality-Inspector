@@ -28,13 +28,16 @@ page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
 await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
 
+const embedded = await page.evaluate(() => document.getElementById('demoSample')?.textContent.trim() ?? null);
+if (embedded !== null && embedded !== fixture.trim()) errors.push('The embedded demo sample in index.html differs from tests/fixtures/flawed-sample.html');
+
 const result = await page.evaluate(async (html) => {
   await analyzeCurrent(html);
   await applyFixes();
   const pick = r => ({
     score: r.score,
     counts: r.counts,
-    checks: r.checks.map(c => ({ key: c.key, pass: c.pass, severity: c.severity, detail: c.detail })),
+    checks: r.checks.map(c => ({ key: c.key, pass: c.pass, status: c.status, severity: c.severity, detail: c.detail })),
   });
   return {
     before: pick(currentReport),

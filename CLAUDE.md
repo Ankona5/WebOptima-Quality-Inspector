@@ -12,8 +12,8 @@ A client-side website quality tool, served from GitHub Pages (`Ankona5/WebOptima
   ```bash
   python3 -m http.server 8000   # then open http://localhost:8000/
   ```
-- **The UI today is URL-only.** There is no paste or upload input, and the rule engine runs only on page source fetched through the CORS relays.
-  `analyzeCurrent(html)` is the entry point that any new input method should call.
+- **Inputs:** a public URL (PSI plus HTML fetched through CORS relays) or the "Paste or upload HTML" panel (textarea, file picker, "Load demo sample").
+  Both call `analyzeCurrent(html, baseUrl)`, which is async. The demo sample is embedded in `<script type="text/plain" id="demoSample">` and must stay identical to `tests/fixtures/flawed-sample.html` (the fixture runner checks this).
 
 ## Data flow
 
@@ -35,7 +35,8 @@ The two live requests run in parallel. Each one fails independently and reports 
 | Function | Role |
 |---|---|
 | `addCheck(report, {...})` | Pushes to `report.checks`; a failing check also becomes one entry in `report.issues`. |
-| `analyzeHTML(markup)` | `DOMParser` and the 13 checks. Score = `max(0, 100 − Σ weight)`, with high 7, medium 4 and low 2 **per failing check** (one issue per check, not per element). |
+| `analyzePage(markup, baseUrl)` | `analyzeHTML()` plus the layout checks (contrast, tap targets, image dimensions) measured in a hidden sandboxed iframe (`renderInSandbox`: `sandbox="allow-same-origin"`, 375 px, scripts stripped and disabled, removed afterwards). Always use this, not `analyzeHTML`, for a full audit. |
+| `analyzeHTML(markup)` | `DOMParser` and the 13 original checks plus the two static Performance checks (renderBlocking, lazyImages). Score = `max(0, 100 − Σ weight)`, with high 7, medium 4 and low 2 **per failing check** (one issue per check, not per element). |
 | `applyTransforms(markup, selected, values)` | Applies the safe fixes. The `FIXES` keys are lang, title, description, viewport, headings, formLabels, buttonNames, links and rel. |
 | `populateFixes(report)` | Renders the fix checkboxes, plus suggested title and description fields when needed. |
 | `renderReport` / `renderIssues` / `renderAllChecks` | Render the results UI. |
@@ -44,7 +45,9 @@ The two live requests run in parallel. Each one fails independently and reports 
 | `renderPageSpeed(data, url)` | Shows 4 category scores, 6 lab metrics and the 8 lowest-scoring audits. |
 | `safePublicUrl(value)` | Rejects private, local and credentialed URLs. |
 
-The 13 check keys are lang, title, description, viewport, h1, headingHierarchy, imageAlt, linkNames, genericLinks, formLabels, buttonNames, safeBlankLinks and uniqueIds.
+Phase 1 added 5 checks (18 total): contrast, tapTargets, imageDimensions (all measured in the iframe, no auto-fix), renderBlocking (fix `deferScripts`, off by default, per-script selection) and lazyImages (fix `lazyImages`).
+A check can be `review: true` (status "review", shown as MANUAL CHECK): the value could not be measured reliably (e.g. text on a gradient). It is not an issue and does not change the score.
+The 13 original check keys are lang, title, description, viewport, h1, headingHierarchy, imageAlt, linkNames, genericLinks, formLabels, buttonNames, safeBlankLinks and uniqueIds.
 The manual (no auto-fix) checks are imageAlt, linkNames and uniqueIds.
 
 ## Tests
@@ -53,7 +56,8 @@ The manual (no auto-fix) checks are imageAlt, linkNames and uniqueIds.
 - `node tests/run-fixture.mjs` loads `index.html` in headless Chromium and runs the fixture through `analyzeCurrent` → `applyFixes`, using the default selections.
   It then prints the scores and fails if any baseline check changed or the page logged a console error.
   Use `--write-baseline` to re-record, but only when a change to an old check is intended.
-- Baseline (`tests/baseline.json`): **31 → 86, 10 issues resolved, 2 remaining** (imageAlt, linkNames).
+- `node tests/phase1-checks.mjs` tests the five new checks and both new fixes against `tests/fixtures/phase1-checks.html`; `node tests/ui-smoke.mjs [dir]` clicks through the paste panel (optional screenshots).
+- Baseline (`tests/baseline.json`) is the **original 13 checks**: 31 → 86, 10 resolved, 2 remaining (imageAlt, linkNames). With all 18 checks the fixture scores **23 → 78** (10 resolved, 4 remaining: the 2 above plus imageDimensions and tapTargets); the 8-point drop is exactly the two new medium findings.
 - The runner needs Playwright (`npm i playwright` locally; it is preinstalled in the cloud container).
 
 ## Rules for changes

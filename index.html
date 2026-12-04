@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#f3f6f8;--surface:#fff;--ink:#142537;--muted:#66788a;--line:#dbe4eb;--blue:#2356d8;--blue2:#eaf0ff;--teal:#007f73;--teal2:#e0f5f1;--red:#bd3434;--red2:#fff0f0;--amber:#a96600;--amber2:#fff5df;--green:#18784f;--green2:#e6f7ee;--shadow:0 10px 28px rgba(31,54,78,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9cb6ff;outline-offset:2px}.wrap{max-width:1380px;margin:0 auto;padding:0 24px 42px} .topbar{display:flex;align-items:center;justify-content:center;padding:23px 0 20px;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;justify-content:center;width:100%;text-align:center}.brandname{font-size:20px;font-weight:850;letter-spacing:-.45px}.brandname span{color:var(--blue)}.hero{display:flex;justify-content:center;align-items:center;padding:34px 0 28px;text-align:center}.hero-intro{max-width:760px;margin:0 auto}.hero h1{font-size:35px;line-height:1.12;letter-spacing:-1.2px;margin:0 0 13px}.hero .what-title{font-size:13px;letter-spacing:.1px;margin:0 0 5px;font-weight:800;color:var(--ink)}.hero p{color:var(--muted);max-width:700px;margin:0 auto;font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:minmax(330px,.88fr) minmax(0,1.55fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}.panelhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panelhead h2{font-size:14px;margin:0;font-weight:850;letter-spacing:-.2px}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:11px}.step{height:25px;min-width:25px;display:grid;place-items:center;border-radius:8px;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:900}.panelbody{padding:17px 18px}.fieldnote{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800;transition:transform .15s,box-shadow .15s}.btn:hover{box-shadow:0 4px 12px #21375114;transform:translateY(-1px)}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.subtle{background:#f8fafc}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.inputrow{display:flex;gap:8px;align-items:center}.inputrow .btn{flex:1}.smalltag{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#f0f4f8;color:#536576}.rightcol{min-width:0}.resultshead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.resultshead .smalltag{background:var(--teal2);color:var(--teal)}.metrics{display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:10px;padding:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.metric.featured{background:linear-gradient(150deg,#eff4ff,#fff);border-color:#c8d6ff}.metric .m-label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.metric .m-value{font-size:29px;font-weight:900;letter-spacing:-1px;margin:7px 0 2px;line-height:1}.metric .m-sub{color:var(--muted);font-size:10px}.scoretrack{height:5px;background:#dce5f0;border-radius:9px;overflow:hidden;margin-top:11px}.scoretrack span{display:block;height:100%;border-radius:9px;background:var(--blue);width:0;transition:width .35s}.metric.count .m-value{font-size:26px}.metric.high .m-value{color:var(--red)}.metric.med .m-value{color:var(--amber)}.metric.pass .m-value{color:var(--green)}.tabs{display:flex;gap:4px;padding:0 15px;border-bottom:1px solid var(--line);overflow:auto}.tab{border:0;background:transparent;color:var(--muted);padding:11px 12px;font-size:11px;font-weight:850;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}.pane{padding:16px 17px}.summaryline{font-size:12px;color:var(--muted);margin:0 0 13px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.filter{border:1px solid var(--line);background:white;color:var(--muted);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800}.filter.active{background:var(--blue2);border-color:#bdccff;color:var(--blue)}.issues{display:grid;gap:9px}.issue{border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:10px;align-items:start}.issueicon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f3f6fa;font-size:14px;font-weight:900}.issue.high .issueicon{background:var(--red2);color:var(--red)}.issue.medium .issueicon{background:var(--amber2);color:var(--amber)}.issue.low .issueicon{background:var(--blue2);color:var(--blue)}.issue h3{font-size:12px;margin:0 0 4px;font-weight:850}.issue p{font-size:11px;color:var(--muted);margin:0 0 5px}.suggestion{font-size:10px;color:#344c64;background:#f5f8fb;border-radius:6px;padding:7px 9px;margin-top:8px}.severity{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-radius:6px;padding:5px 7px;white-space:nowrap}.severity.high{background:var(--red2);color:var(--red)}.severity.medium{background:var(--amber2);color:var(--amber)}.severity.low{background:var(--blue2);color:var(--blue)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.fix-intro{background:var(--teal2);border:1px solid #bee7dc;border-radius:11px;padding:12px 13px;color:#18574e;font-size:11px;margin-bottom:13px}.fix-intro strong{font-size:12px;display:block;margin-bottom:3px}.fixes{display:grid;gap:9px}.fixrow{display:flex;align-items:start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}.fixrow input{margin-top:3px;accent-color:var(--teal);width:15px;height:15px}.fixrow strong{display:block;font-size:11px}.fixrow p{font-size:10px;color:var(--muted);margin:3px 0 0}.fixrow .manual{margin-left:auto;background:var(--amber2);color:var(--amber);font-size:9px;font-weight:850;padding:4px 6px;border-radius:6px;white-space:nowrap}.afterstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.afterstat{border:1px solid var(--line);border-radius:10px;padding:11px}.afterstat span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;font-weight:850;letter-spacing:.5px}.afterstat strong{font-size:20px;display:block;margin-top:5px;letter-spacing:-.5px}.afterstat .good{color:var(--green)}.previewgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.previewhead{padding:9px 11px;background:#f6f8fb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}.previewhead strong{font-size:10px}.preview pre{margin:0;padding:11px;height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0f1c2c;color:#dce8f5;font:10px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.note{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:10px 12px;color:var(--muted);font-size:10px;line-height:1.55;margin-top:12px}.findingtable{width:100%;border-collapse:collapse;font-size:11px}.findingtable th,.findingtable td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}.findingtable th{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.5px}.findingtable tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 7px;border-radius:6px;font-size:9px;font-weight:850}.pill.pass{background:var(--green2);color:var(--green)}.pill.fail{background:var(--red2);color:var(--red)}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;padding:14px 0 0}.foot strong{color:var(--ink)}.toast{position:fixed;bottom:20px;right:20px;z-index:10;background:#142537;color:white;padding:12px 15px;border-radius:10px;box-shadow:0 10px 30px #14253735;font-size:12px;font-weight:750;max-width:360px}.toast.hidden{display:none}
+.sourcearea{width:100%;height:190px;border:1px solid #cbd7e1;border-radius:9px;padding:10px;background:#fbfcfd;color:var(--ink);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}.pill.review{background:var(--amber2);color:var(--amber)}.defer-list{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.defer-list label{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--muted);word-break:break-all}.warnline{font-size:10px;color:var(--amber);margin-top:5px}
 
 .apikey-settings{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.apikey-settings summary{cursor:pointer;color:var(--muted);font-size:11px;font-weight:800}.apikey-body{margin-top:10px;padding:11px;background:#f8fafc;border:1px solid var(--line);border-radius:9px}.apikey-body label{display:block;font-weight:800;font-size:10px;margin-bottom:6px}.apikey-body input{width:100%;border:1px solid #cbd7e1;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}.apikey-body p{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0}.apikey-body a{font-size:10px;color:var(--blue);font-weight:800}.urlrow{display:flex;gap:8px;align-items:stretch}.urlrow input{flex:1;min-width:0;border:1px solid #cbd7e1;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink)}.urlrow .btn{white-space:nowrap}.urlstatus{display:none;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--muted);background:#f8fafc}.urlstatus.show{display:block}.urlstatus.error{background:var(--red2);border-color:#f2cccc;color:var(--red)}.urlstatus.ok{background:var(--green2);border-color:#c4e8d5;color:var(--green)}.livescores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.livescore{border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.livescore label{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:850;font-size:9px}.livescore strong{font-size:26px;line-height:1.2;display:block;margin-top:6px;letter-spacing:-.7px}.livescore small{font-size:10px;color:var(--muted)}.livescore.good strong{color:var(--green)}.livescore.warn strong{color:var(--amber)}.livescore.bad strong{color:var(--red)}.livevitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.livevital{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px}.livevital span{display:block;font-size:9px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.4px}.livevital strong{display:block;font-size:14px;margin-top:5px;overflow-wrap:anywhere}.livefindings{display:grid;gap:8px;margin-top:10px}.livefinding{border:1px solid var(--line);padding:10px 12px;border-radius:9px}.livefinding strong{font-size:11px;display:block}.livefinding p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.55}.urlscanbutton{margin-top:11px}.urlscanbutton:disabled{opacity:.55}.livefoot{color:var(--muted);font-size:10px;margin-top:10px;line-height:1.5}
 @media(max-width:1000px){.grid{grid-template-columns:1fr}.sourcearea{height:290px}.hero{align-items:start;flex-direction:column}.hero-intro{text-align:center;max-width:760px}.metrics{grid-template-columns:repeat(4,1fr)}.metric.featured{grid-column:span 4}.metric .m-value{font-size:24px}.metric.featured .m-value{font-size:32px}}
@@ -27,7 +28,7 @@
     <div class="hero-intro">
       <h1>Website Quality Inspector</h1>
       <h2 class="what-title">What is it?</h2>
-      <p>Enter a public website URL to run a Mobile Lighthouse audit. Review performance, accessibility, best practices and SEO, with key findings and recommendations in one place.</p>
+      <p>Enter a public website URL to run a Mobile Lighthouse audit, or paste and upload page HTML. Review performance, accessibility, best practices and SEO, with rule-based findings, safe fixes and recommendations in one place.</p>
     </div>
   </section>
   <div class="grid">
@@ -48,13 +49,24 @@
           <div id="urlStatus" class="urlstatus" role="status" aria-live="polite"></div>
         </div>
       </section>
+      <section class="panel sourcepanel" id="sourcePanel">
+        <div class="panelhead"><div><h2>Paste or upload HTML</h2><p>Audit page source directly, without a live URL.</p></div></div>
+        <div class="panelbody">
+          <label for="sourceInput" style="display:block;font-size:11px;font-weight:850;margin-bottom:7px">Page HTML</label>
+          <textarea id="sourceInput" class="sourcearea" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html lang=&quot;en&quot;>…"></textarea>
+          <input id="sourceFile" type="file" accept=".html,.htm,text/html" class="hidden" aria-label="Upload an HTML file">
+          <div class="actions"><button class="btn primary" id="analyzeSourceBtn">Analyse HTML</button><button class="btn" id="uploadSourceBtn">Upload .html file</button><button class="btn subtle" id="loadSampleBtn">Load demo sample</button><button class="btn subtle" id="clearSourceBtn">Clear</button></div>
+          <p class="fieldnote">Contrast, tap-target and image-size checks render the HTML in a hidden, sandboxed frame at 375 px with scripts disabled. Page weight and CO₂ need a live URL audit.</p>
+        </div>
+      </section>
       <section class="panel">
         <div class="panelhead"><div><h2>What is checked?</h2></div></div>
         <div class="panelbody" style="padding-top:10px;padding-bottom:10px">
           <table class="findingtable"><thead><tr><th>Area</th><th>Examples of checks</th></tr></thead><tbody>
             <tr><td><strong>Metadata & SEO</strong></td><td>Page title, meta description, viewport configuration, language declaration</td></tr>
-            <tr><td><strong>Structure</strong></td><td>H1 presence, heading-level jumps, duplicate IDs</td></tr>
-            <tr><td><strong>Accessibility</strong></td><td>Image alt attributes, descriptive link text, form labels, named buttons</td></tr>
+            <tr><td><strong>Structure</strong></td><td>H1 presence, heading-level jumps, duplicate IDs, images with width and height (prevents layout shift)</td></tr>
+            <tr><td><strong>Accessibility</strong></td><td>Image alt attributes, descriptive link text, form labels, named buttons, text colour contrast (WCAG 2.2 SC 1.4.3), tap target size at 375 px (SC 2.5.8)</td></tr>
+            <tr><td><strong>Performance</strong></td><td>Render-blocking scripts in &lt;head&gt;, offscreen images lazy-loaded</td></tr>
             <tr><td><strong>Security</strong></td><td>Safe rel attributes for links opened in a new tab</td></tr>
           </tbody></table>
 
@@ -74,7 +86,7 @@
         </div>
       </section>
       <section class="panel" id="reportPanel">
-        <div class="panelhead"><div class="resultshead"><div><h2>Audit results</h2><p id="auditMeta">13 rules evaluated</p></div></div><span class="smalltag" id="auditTag">Awaiting input</span></div>
+        <div class="panelhead"><div class="resultshead"><div><h2>Audit results</h2><p id="auditMeta">18 rules evaluated</p></div></div><span class="smalltag" id="auditTag">Awaiting input</span></div>
         <div class="metrics" id="metrics">
           <div class="metric featured"><div class="m-label">Quality score</div><div class="m-value" id="score">—</div><div class="m-sub">Rule-based score out of 100</div><div class="scoretrack"><span id="scorebar"></span></div></div>
           <div class="metric count high"><div class="m-label">High</div><div class="m-value" id="highCount">—</div><div class="m-sub">Must review</div></div>
@@ -116,6 +128,59 @@
 
 </div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<!-- Demo sample for "Load demo sample": a copy of tests/fixtures/flawed-sample.html (tests/run-fixture.mjs checks they match). -->
+<script type="text/plain" id="demoSample">
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Deliberately flawed demo page for the WebOptima Quality Inspector.
+     Every flaw below is intentional. Do not "fix" this file: it is the
+     regression fixture used to confirm the checks behave the same after
+     each change (expected: 31 before, 86 after the default safe fixes). -->
+<style>
+  body{font-family:Arial,sans-serif;margin:0;color:#222}
+  header,main,footer{padding:16px}
+  .icon{display:inline-block;width:16px;height:16px;background:#2a6;border-radius:3px}
+  .hero-img{max-width:100%}
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><img src="logo.png" class="logo"></a>
+  <nav>
+    <a href="/books">Books</a>
+    <a href="/events">Events</a>
+    <a href="/visit">Visit us</a>
+  </nav>
+  <form action="/search">
+    <input type="search" name="q" placeholder="Search the catalogue">
+    <button type="submit"><span class="icon"></span></button>
+  </form>
+</header>
+<main>
+  <h2>Green Valley Community Library</h2>
+  <p>Green Valley Community Library offers free books, study spaces and weekly events for readers of every age in the valley.</p>
+  <img src="reading-room.jpg" class="hero-img" alt="Sunlit reading room with long wooden tables">
+  <h4>Summer reading challenge</h4>
+  <p>Read five books before August and collect a certificate. <a href="/events/summer-reading">Click here</a></p>
+  <h3>Opening hours</h3>
+  <p>Monday to Saturday, 9 am to 7 pm. Closed on public holidays.</p>
+  <h3>Join the newsletter</h3>
+  <form action="/subscribe">
+    <input type="email" name="email" placeholder="Your email address">
+    <button type="submit">Subscribe</button>
+  </form>
+</main>
+<footer>
+  <p>Follow us:
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><span class="icon"></span></a>
+    <a href="https://www.wikipedia.org/" target="_blank">Read about libraries on Wikipedia</a>
+  </p>
+</footer>
+</body>
+</html>
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -123,9 +188,17 @@ let currentHTML='',currentReport=null,afterHTML='',afterReport=null,activeFilter
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function cleanText(s){return (s||'').replace(/\s+/g,' ').trim();}
 function notify(message){const t=$('toast');t.textContent=message;t.classList.remove('hidden');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.add('hidden'),2800);}
-function addCheck(report,{key,title,category,severity='medium',pass,detail,fixKey=null,manual=false,selector='document'}){
-  report.checks.push({key,title,category,severity,pass,detail,fixKey,manual,selector});
-  if(!pass) report.issues.push({id:key+'-'+report.issues.length,key,title,category,severity,detail,fixKey,manual,selector});
+// review:true marks a check whose result could not be determined reliably. It is shown as
+// "Manual check", is not counted as an issue and does not change the score.
+function addCheck(report,{key,title,category,severity='medium',pass,detail,fixKey=null,manual=false,selector='document',review=false,advice=null}){
+  const status=review?'review':pass?'pass':'fail';
+  report.checks.push({key,title,category,severity,pass:review?false:pass,status,detail,fixKey,manual,selector,advice});
+  if(status==='fail') report.issues.push({id:key+'-'+report.issues.length,key,title,category,severity,detail,fixKey,manual,selector,advice});
+}
+function scoreReport(report){
+  report.score=Math.max(0,100-report.issues.reduce((n,x)=>n+({high:7,medium:4,low:2}[x.severity]||4),0));
+  report.counts={high:report.issues.filter(x=>x.severity==='high').length,medium:report.issues.filter(x=>x.severity==='medium').length,low:report.issues.filter(x=>x.severity==='low').length,pass:report.checks.filter(x=>x.status==='pass').length,review:report.checks.filter(x=>x.status==='review').length};
+  report.categories=[...new Set(report.issues.map(x=>x.category))];
 }
 function analyzeHTML(markup){
   const parser=new DOMParser();
@@ -167,10 +240,151 @@ function analyzeHTML(markup){
   addCheck(report,{key:'safeBlankLinks',title:'New-tab links use safe rel attributes',category:'Security & hygiene',severity:'medium',pass:unsafe.length===0,detail:unsafe.length?unsafe.length+' link(s) open new tabs without rel="noopener noreferrer".':'All links with target="_blank" have a safe rel attribute, or none are present.',fixKey:'rel'});
   const ids=[...doc.querySelectorAll('[id]')].map(el=>el.id).filter(Boolean),dupes=[...new Set(ids.filter((id,i)=>ids.indexOf(id)!==i))];
   addCheck(report,{key:'uniqueIds',title:'Element IDs are unique',category:'Structure & readability',severity:'medium',pass:dupes.length===0,detail:dupes.length?'Duplicate IDs found: '+dupes.join(', ')+'. Duplicate IDs can break labels, selectors and fragment links.':'No duplicate IDs detected.',fixKey:null,manual:true});
-  report.score=Math.max(0,100-report.issues.reduce((n,x)=>n+({high:7,medium:4,low:2}[x.severity]||4),0));
-  report.counts={high:report.issues.filter(x=>x.severity==='high').length,medium:report.issues.filter(x=>x.severity==='medium').length,low:report.issues.filter(x=>x.severity==='low').length,pass:report.checks.filter(x=>x.pass).length};
-  report.categories=[...new Set(report.issues.map(x=>x.category))];
+  // ----- Phase 1 static checks (Performance) -----
+  const blocking=renderBlockingScripts(doc);
+  addCheck(report,{key:'renderBlocking',title:'No render-blocking scripts in <head>',category:'Performance',severity:'medium',pass:blocking.length===0,detail:blocking.length?blocking.length+' external script(s) in <head> load without async, defer or type="module" ('+blocking.slice(0,3).map(x=>x.getAttribute('src')).join(', ')+(blocking.length>3?', …':'')+'). The browser stops building the page until each one downloads and runs.':'No external scripts in <head> block rendering.',fixKey:'deferScripts',advice:'Add defer to these scripts so they download in parallel and run after the HTML is parsed. Test the page afterwards: inline scripts that call them may need to wait for DOMContentLoaded.'});
+  const lazyMissing=offscreenImagesWithoutLazy(doc);
+  addCheck(report,{key:'lazyImages',title:'Offscreen images are lazy-loaded',category:'Performance',severity:'low',pass:lazyMissing.length===0,detail:lazyMissing.length?lazyMissing.length+' image(s) after the first two in the document have no loading="lazy", so they download even if the visitor never scrolls to them.':(imgs.length>2?'All images after the first two use loading="lazy".':'Two or fewer images; nothing to lazy-load.'),fixKey:'lazyImages',advice:'Add loading="lazy" to images below the fold. Keep the first, above-the-fold images eager so the main image is not delayed.'});
+  scoreReport(report);
   report.sourceBytes=new Blob([markup]).size;
+  return report;
+}
+// ===== Phase 1: helpers for the new checks =====
+function isJsScript(s){const t=(s.getAttribute('type')||'').trim().toLowerCase();return !t||t==='module'||/^(text|application)\/(x-)?(java|ecma)script$/.test(t);}
+function renderBlockingScripts(doc){return [...(doc.head?.querySelectorAll('script[src]')||[])].filter(s=>isJsScript(s)&&!s.hasAttribute('async')&&!s.hasAttribute('defer')&&(s.getAttribute('type')||'').trim().toLowerCase()!=='module');}
+function offscreenImagesWithoutLazy(doc){return [...doc.querySelectorAll('img')].slice(2).filter(i=>(i.getAttribute('loading')||'').trim().toLowerCase()!=='lazy');}
+function parseRGB(v){const m=String(v||'').match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)$/i);if(!m)return null;const a=m[4]===undefined?1:m[5]?parseFloat(m[4])/100:parseFloat(m[4]);return {r:+m[1],g:+m[2],b:+m[3],a};}
+function blendOver(top,bottom){const a=top.a+bottom.a*(1-top.a);if(!a)return {r:0,g:0,b:0,a:0};const ch=k=>(top[k]*top.a+bottom[k]*bottom.a*(1-top.a))/a;return {r:ch('r'),g:ch('g'),b:ch('b'),a};}
+function relLuminance({r,g,b}){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);}
+function contrastRatio(a,b){const x=relLuminance(a),y=relLuminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+// Walks up the ancestors, compositing semi-transparent backgrounds, until an opaque one is found
+// (white is assumed if none is). Returns null when a background image or gradient is in the way.
+function effectiveBackground(el,win){
+  const layers=[];
+  for(let n=el;n&&n.nodeType===1;n=n.parentElement){
+    const cs=win.getComputedStyle(n);
+    if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+    const c=parseRGB(cs.backgroundColor);if(!c)return null;
+    if(c.a>0){layers.push(c);if(c.a>=1)break;}
+  }
+  let bg={r:255,g:255,b:255,a:1};for(let i=layers.length-1;i>=0;i--)bg=blendOver(layers[i],bg);return bg;
+}
+function isRendered(el,win){const cs=win.getComputedStyle(el);if(cs.display==='none'||cs.visibility!=='visible'||parseFloat(cs.opacity)===0)return null;const r=el.getBoundingClientRect();if(r.width<1||r.height<1)return null;return {cs,r};}
+function snippet(t){t=cleanText(t);return t.length>40?t.slice(0,40)+'…':t;}
+// Scripts never run in the sandbox; removing them avoids a console error per blocked script and does not change layout.
+function stripScripts(markup){return markup.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<script\b[^>]*\/?>/gi,'');}
+function withBase(markup,baseUrl){
+  if(/<base[\s>]/i.test(markup))return markup;
+  // Pasted HTML has no address, so its relative files cannot load anyway. A base of
+  // about:blank makes them fail without a network request (and without console noise).
+  const tag='<base href="'+esc(baseUrl||'about:blank')+'">';
+  return /<head(\s[^>]*)?>/i.test(markup)?markup.replace(/<head(\s[^>]*)?>/i,m=>m+tag):tag+markup;
+}
+// Renders the HTML in a hidden iframe: sandbox="allow-same-origin" only (no scripts), 375 px wide.
+// Resolves with {doc,win} (doc is null if the frame could not be read) and a cleanup function.
+function renderInSandbox(markup,baseUrl,timeoutMs=6000){
+  return new Promise(resolve=>{
+    const f=document.createElement('iframe');
+    f.setAttribute('sandbox','allow-same-origin');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.title='Layout check sandbox';
+    f.style.cssText='position:fixed;left:-10000px;top:0;width:375px;height:812px;border:0;opacity:0;pointer-events:none';
+    let done=false,timer=null;
+    const finish=()=>{if(done)return;done=true;clearTimeout(timer);let doc=null;try{doc=f.contentDocument;if(!doc||!doc.body)doc=null;}catch(e){doc=null;}resolve({doc,win:doc?f.contentWindow:null,cleanup:()=>f.remove()});};
+    timer=setTimeout(finish,timeoutMs);
+    f.addEventListener('load',finish,{once:true});
+    f.srcdoc=withBase(stripScripts(markup),baseUrl);
+    document.body.appendChild(f);
+  });
+}
+const SKIP_TEXT_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE','TITLE','OPTION','svg']);
+function checkContrast(doc,win){
+  let checked=0,undetermined=0;const fails=[];
+  const els=[...doc.body.querySelectorAll('*')].slice(0,4000);
+  for(const el of els){
+    if(SKIP_TEXT_TAGS.has(el.tagName)||el.closest('svg,[disabled],[aria-hidden="true"]'))continue;
+    const text=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('');
+    if(!cleanText(text))continue;
+    const vis=isRendered(el,win);if(!vis)continue;
+    checked++;
+    const bg=effectiveBackground(el,win);let fg=parseRGB(vis.cs.color);
+    if(!bg||!fg){undetermined++;continue;}
+    if(fg.a<1)fg=blendOver(fg,bg);
+    const size=parseFloat(vis.cs.fontSize)||16,weight=parseInt(vis.cs.fontWeight,10)||400;
+    const large=size>=24||(size>=18.66&&weight>=700),need=large?3:4.5,ratio=contrastRatio(fg,bg);
+    if(ratio<need)fails.push({ratio,need,text:snippet(text)});
+  }
+  return {checked,undetermined,fails};
+}
+function checkTapTargets(doc,win){
+  const small=[];let checked=0;
+  for(const el of doc.body.querySelectorAll('a[href],button,input,select,textarea,[role="button"]')){
+    if(el.tagName==='INPUT'&&(el.getAttribute('type')||'').toLowerCase()==='hidden')continue;
+    const vis=isRendered(el,win);if(!vis)continue;
+    const linkText=cleanText(el.textContent);
+    if(el.tagName==='A'&&vis.cs.display==='inline'&&linkText){
+      // Links inside a sentence of body text are excepted by SC 2.5.8.
+      let block=el.parentElement;while(block&&win.getComputedStyle(block).display==='inline')block=block.parentElement;
+      if(block&&cleanText(block.textContent).length>linkText.length+1)continue;
+    }
+    const type=(el.getAttribute('type')||'').toLowerCase();
+    if(el.tagName==='INPUT'&&(type==='checkbox'||type==='radio')&&(el.closest('label')||(el.id&&doc.querySelector('label[for="'+CSS.escape(el.id)+'"]'))))continue;
+    checked++;
+    const w=vis.r.width,h=vis.r.height;
+    if(w<24||h<24)small.push({w,h,label:snippet(linkText||el.getAttribute('aria-label')||el.getAttribute('placeholder')||el.getAttribute('name')||(el.tagName==='A'?'link without text':el.tagName.toLowerCase()))});
+  }
+  return {checked,small};
+}
+// Computed aspect-ratio is unreliable for images that have not loaded, so also read the stylesheet rules.
+function hasAspectRatioRule(img){
+  const walk=rules=>{for(const r of rules){
+    try{
+      if(r.cssRules&&r.cssRules.length&&walk(r.cssRules))return true;
+      if(r.selectorText){const v=r.style.getPropertyValue('aspect-ratio');if(v&&v.trim()!=='auto'&&img.matches(r.selectorText))return true;}
+    }catch(e){}
+  }return false;};
+  for(const sh of img.ownerDocument.styleSheets){try{if(walk(sh.cssRules))return true;}catch(e){}}
+  return false;
+}
+function imagesWithoutDimensions(doc,win){
+  return [...doc.querySelectorAll('img')].filter(i=>{
+    if(i.hasAttribute('width')&&i.hasAttribute('height'))return false;
+    if(/aspect-ratio\s*:/i.test(i.getAttribute('style')||''))return false;
+    if(win){const ar=win.getComputedStyle(i).aspectRatio;if(ar&&ar!=='auto'&&!/^auto\b/.test(ar))return false;}
+    if(hasAspectRatioRule(i))return false;
+    return true;
+  });
+}
+// Full audit: the static checks from analyzeHTML() plus the layout-based checks.
+async function analyzePage(markup,baseUrl=''){
+  const report=analyzeHTML(markup);
+  const sb=await renderInSandbox(markup,baseUrl);
+  try{
+    const {doc,win}=sb;
+    const staticDoc=new DOMParser().parseFromString(markup,'text/html');
+    const imgsNoDims=imagesWithoutDimensions(doc||staticDoc,win);
+    const imgTotal=(doc||staticDoc).querySelectorAll('img').length;
+    addCheck(report,{key:'imageDimensions',title:'Images have width and height',category:'Structure & readability',severity:'medium',pass:imgsNoDims.length===0,detail:imgsNoDims.length?imgsNoDims.length+' of '+imgTotal+' image(s) have neither width and height attributes nor a CSS aspect-ratio, so the layout jumps when they load (Cumulative Layout Shift).':(imgTotal?'All '+imgTotal+' image(s) reserve their space with width/height or aspect-ratio.':'No images found; not applicable.'),manual:true,advice:'Add width and height attributes that match each image’s real pixel size (CSS can still make it responsive with height:auto). Take the values from the image files, not from a guess.'});
+    if(!doc){
+      const why='The page could not be rendered in the sandboxed frame, so this layout check could not run. Check it manually.';
+      addCheck(report,{key:'contrast',title:'Text colour contrast (WCAG 1.4.3)',category:'Accessibility & usability',severity:'high',review:true,detail:why,manual:true});
+      addCheck(report,{key:'tapTargets',title:'Tap targets at least 24 × 24 px (WCAG 2.5.8)',category:'Accessibility & usability',severity:'medium',review:true,detail:why,manual:true});
+    }else{
+      const c=checkContrast(doc,win);
+      const contrastAdvice='Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for text 24 px and larger, or 18.66 px bold). Check colours with a contrast checker and keep the brand palette in mind.';
+      if(c.fails.length){
+        const worst=c.fails.reduce((a,b)=>a.ratio<b.ratio?a:b);
+        addCheck(report,{key:'contrast',title:'Text colour contrast (WCAG 1.4.3)',category:'Accessibility & usability',severity:'high',pass:false,detail:c.fails.length+' of '+c.checked+' visible text element(s) are below the minimum contrast. Worst ratio '+worst.ratio.toFixed(2)+':1 on “'+worst.text+'” (needs '+worst.need+':1).'+(c.undetermined?' '+c.undetermined+' more sit on a background image or gradient and need a manual check.':''),manual:true,advice:contrastAdvice});
+      }else if(c.undetermined){
+        addCheck(report,{key:'contrast',title:'Text colour contrast (WCAG 1.4.3)',category:'Accessibility & usability',severity:'high',review:true,detail:'No failures among measurable text, but '+c.undetermined+' of '+c.checked+' text element(s) sit on a background image or gradient, where contrast cannot be measured reliably. Check these manually.',manual:true,advice:contrastAdvice});
+      }else{
+        addCheck(report,{key:'contrast',title:'Text colour contrast (WCAG 1.4.3)',category:'Accessibility & usability',severity:'high',pass:true,detail:c.checked?'All '+c.checked+' visible text element(s) meet the minimum contrast (4.5:1, or 3:1 for large text).':'No visible text found to measure.',manual:true,advice:contrastAdvice});
+      }
+      const t=checkTapTargets(doc,win);
+      const smallest=t.small.reduce((a,b)=>!a||b.w*b.h<a.w*a.h?b:a,null);
+      addCheck(report,{key:'tapTargets',title:'Tap targets at least 24 × 24 px (WCAG 2.5.8)',category:'Accessibility & usability',severity:'medium',pass:t.small.length===0,detail:t.small.length?t.small.length+' of '+t.checked+' link(s), button(s) or input(s) are smaller than 24 × 24 px at a 375 px wide screen. Smallest: '+Math.round(smallest.w)+' × '+Math.round(smallest.h)+' px (“'+smallest.label+'”).':(t.checked?'All '+t.checked+' measured tap targets are at least 24 × 24 px at 375 px width (links inside sentences are excepted).':'No links, buttons or inputs to measure.'),manual:true,advice:'Give small controls at least 24 × 24 px (44 × 44 px is better for touch), with padding or min-width/min-height, or leave enough space around them. Icon-only links and buttons are the usual culprits.'});
+    }
+    report.layoutRendered=!!doc;
+  }finally{sb.cleanup();}
+  scoreReport(report);
   return report;
 }
 function applyTransforms(markup,selected,values){
@@ -218,6 +432,8 @@ function applyTransforms(markup,selected,values){
   if(selected.buttonNames){for(const b of [...doc.querySelectorAll('button')])if(!cleanText(b.textContent)&&!cleanText(b.getAttribute('aria-label'))&&!cleanText(b.getAttribute('title')))b.setAttribute('aria-label',b.closest('form')?'Submit form':'Action button');}
   if(selected.links){for(const a of [...doc.querySelectorAll('a[href]')])if(/^(click here|read more|more|here|learn more)$/i.test(cleanText(a.textContent))&&!a.getAttribute('aria-label')){const href=a.getAttribute('href')||'';let label='Open related information';if(href.startsWith('#')){const target=doc.querySelector(href);if(target&&target.id)label='View '+target.id.replace(/[-_]/g,' ');else label='View page section';}else{try{const last=new URL(href,'https://example.invalid').pathname.split('/').filter(Boolean).pop().replace(/[-_]/g,' ').replace(/\.[a-z0-9]+$/i,'');label=/^learn$/i.test(last)?'Explore learning resources':/^recipes?$/i.test(last)?'Browse recipes':last?'Explore '+last:'Open related information';}catch(e){}}a.textContent=label;}}
   if(selected.rel){for(const a of [...doc.querySelectorAll('a[target="_blank"],area[target="_blank"]')]){const rel=new Set((a.getAttribute('rel')||'').split(/\s+/).filter(Boolean));rel.add('noopener');rel.add('noreferrer');a.setAttribute('rel',[...rel].join(' '));}}
+  if(selected.deferScripts){const pick=values.deferIdx;renderBlockingScripts(doc).forEach((s,i)=>{if(!pick||pick.has(i))s.setAttribute('defer','');});}
+  if(selected.lazyImages){for(const img of offscreenImagesWithoutLazy(doc))img.setAttribute('loading','lazy');}
   let out='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
   return out;
 }
@@ -230,7 +446,9 @@ const FIXES=[
  {key:'formLabels',title:'Name unlabeled form controls',description:'Add an aria-label based on an existing placeholder or field name.',risk:'Review wording',defaults:true},
  {key:'buttonNames',title:'Name icon-only buttons',description:'Add a clear aria-label to buttons that have no accessible name.',risk:'Review wording',defaults:true},
  {key:'links',title:'Improve generic link labels',description:'Replace common generic labels with suggested text derived from the local anchor target or destination.',risk:'Review wording',defaults:true},
- {key:'rel',title:'Harden links that open a new tab',description:'Add noopener noreferrer to target="_blank" links.',risk:'Low risk',defaults:true}
+ {key:'rel',title:'Harden links that open a new tab',description:'Add noopener noreferrer to target="_blank" links.',risk:'Low risk',defaults:true},
+ {key:'deferScripts',title:'Defer render-blocking scripts',description:'Add defer to the selected external scripts in <head>. Warning: check script order and any inline code that depends on them before deploying.',risk:'Test behaviour',defaults:false},
+ {key:'lazyImages',title:'Lazy-load offscreen images',description:'Add loading="lazy" to images after the first two in the document.',risk:'Low risk',defaults:true}
 ];
 function populateFixes(report){
   const applicable=new Set(report.issues.map(i=>i.fixKey).filter(Boolean));
@@ -251,6 +469,10 @@ function populateFixes(report){
     const label=relevant?'Applicable':'Not needed';
     return `<label class="fixrow">${state}<span style="flex:1"><strong>${esc(f.title)}</strong><p>${esc(f.description)}</p></span><span class="manual">${label}</span></label>`;
   }).join('');
+  if(applicable.has('deferScripts')){
+    const scripts=renderBlockingScripts(srcDoc);const row=list.querySelector('input[data-fix="deferScripts"]')?.closest('.fixrow')?.querySelector('span');
+    if(row)row.insertAdjacentHTML('beforeend','<ul class="defer-list">'+scripts.map((s,i)=>`<li><label><input type="checkbox" data-defer="${i}" checked> ${esc(s.getAttribute('src'))}</label></li>`).join('')+'</ul><div class="warnline">⚠ Deferred scripts run after parsing, in order. Test that inline scripts depending on them still work.</div>');
+  }
   $('applyFixesBtn').disabled=applicable.size===0;$('resetFixesBtn').disabled=applicable.size===0;$('downloadHtmlBtn').disabled=!afterHTML;
   if(!report.title){$('fixesList').insertAdjacentHTML('afterbegin',`<div class="fieldnote" style="margin:0 0 8px">Suggested title <input id="titleValue" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:7px;padding:8px" value="${esc(proposedTitle)}" aria-label="Suggested page title"></div>`);}
   if(descNeedsWork){$('fixesList').insertAdjacentHTML('afterbegin',`<div class="fieldnote" style="margin:0 0 8px">Suggested meta description <textarea id="descriptionValue" rows="2" style="width:100%;margin-top:4px;border:1px solid var(--line);border-radius:7px;padding:8px" aria-label="Suggested meta description">${esc(proposedDesc)}</textarea></div>`);}
@@ -261,28 +483,37 @@ function renderReport(report,which='before'){
   const n=report.issues.length;$('auditMeta').textContent=report.checks.length+' rules evaluated';
   $('auditTag').textContent=report.score>=80?'Good baseline':report.score>=55?'Needs improvement':'Action needed';$('auditTag').style.background=report.score>=80?'var(--green2)':report.score>=55?'var(--amber2)':'var(--red2)';$('auditTag').style.color=report.score>=80?'var(--green)':report.score>=55?'var(--amber)':'var(--red)';
   $('summaryLine').textContent=n?`${n} issue${n===1?'':'s'} detected across ${report.categories.length} area${report.categories.length===1?'':'s'}. Start with high-severity issues and review the suggested fixes.`:'No issues detected by the implemented checks. This is not a guarantee of full accessibility or SEO compliance.';
+  if(report.counts.review)$('summaryLine').textContent+=' '+report.counts.review+' check'+(report.counts.review===1?'':'s')+' could not be measured reliably and need a manual check (see All checks).';
   renderIssues(report);renderAllChecks(report);
   $('exportAuditBtn').disabled=false;$('reportJsonBtn').disabled=false;
 }
 function renderIssues(report){
   const issues=activeFilter==='all'?report.issues:report.issues.filter(i=>i.severity===activeFilter);
-  $('issues').innerHTML=issues.length?issues.map(i=>`<article class="issue ${i.severity}"><div class="issueicon">${i.severity==='high'?'!':i.severity==='medium'?'△':'i'}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}</p><span class="smalltag">${esc(i.category)}</span>${i.manual?'<div class="suggestion"><strong>Manual review:</strong> automated changes may misrepresent page meaning; validate this item in context.</div>':i.fixKey?'<div class="suggestion"><strong>Suggested action:</strong> '+esc(FIXES.find(f=>f.key===i.fixKey)?.description||'Review and correct the source.')+'</div>':''}</div><span class="severity ${i.severity}">${i.severity}</span></article>`).join(''):'<div class="empty">No issues in this filter.</div>';
+  $('issues').innerHTML=issues.length?issues.map(i=>`<article class="issue ${i.severity}"><div class="issueicon">${i.severity==='high'?'!':i.severity==='medium'?'△':'i'}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.detail)}</p><span class="smalltag">${esc(i.category)}</span>${i.advice&&i.manual?'<div class="suggestion"><strong>Suggested fix (manual):</strong> '+esc(i.advice)+'</div>':i.advice&&i.fixKey?'<div class="suggestion"><strong>Suggested action:</strong> '+esc(i.advice)+' Available in the Fix workspace.</div>':i.manual?'<div class="suggestion"><strong>Manual review:</strong> automated changes may misrepresent page meaning; validate this item in context.</div>':i.fixKey?'<div class="suggestion"><strong>Suggested action:</strong> '+esc(FIXES.find(f=>f.key===i.fixKey)?.description||'Review and correct the source.')+'</div>':''}</div><span class="severity ${i.severity}">${i.severity}</span></article>`).join(''):'<div class="empty">No issues in this filter.</div>';
 }
-function renderAllChecks(report){$('allChecks').innerHTML=report.checks.map(c=>`<tr><td><span class="pill ${c.pass?'pass':'fail'}">${c.pass?'PASS':'REVIEW'}</span></td><td><strong>${esc(c.title)}</strong><div style="color:var(--muted);font-size:9px;margin-top:3px">${esc(c.category)}</div></td><td>${esc(c.detail)}</td></tr>`).join('');}
-function analyzeCurrent(markup=currentHTML){
-  currentHTML=String(markup||'').trim();
-  if(!currentHTML){notify('Source checks could not run for this website.');return false;}
-  currentReport=analyzeHTML(currentHTML);afterHTML='';afterReport=null;renderReport(currentReport);populateFixes(currentReport);
+function renderAllChecks(report){$('allChecks').innerHTML=report.checks.map(c=>`<tr><td><span class="pill ${c.status==='review'?'review':c.pass?'pass':'fail'}">${c.status==='review'?'MANUAL CHECK':c.pass?'PASS':'REVIEW'}</span></td><td><strong>${esc(c.title)}</strong><div style="color:var(--muted);font-size:9px;margin-top:3px">${esc(c.category)}</div></td><td>${esc(c.detail)}</td></tr>`).join('');}
+let analysisSeq=0,currentBaseUrl='';
+async function analyzeCurrent(markup=currentHTML,baseUrl=''){
+  const html=String(markup||'').trim();
+  if(!html){notify('Source checks could not run for this website.');return false;}
+  const seq=++analysisSeq;
+  $('auditTag').textContent='Analysing…';$('auditTag').style.background='';$('auditTag').style.color='';
+  const report=await analyzePage(html,baseUrl);
+  if(seq!==analysisSeq)return false; // a newer analysis started meanwhile
+  currentHTML=html;currentBaseUrl=baseUrl;currentReport=report;
+  afterHTML='';afterReport=null;renderReport(currentReport);populateFixes(currentReport);
   $('afterReport').classList.add('hidden');$('downloadHtmlBtn').disabled=true;
   switchTab('findings');
   return true;
 }
 function switchTab(tab){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));['findings','fixes','checks'].forEach(t=>$('pane-'+t).classList.toggle('hidden',t!==tab));}
-function applyFixes(){
+async function applyFixes(){
   if(!currentReport)return;
   const selected={};document.querySelectorAll('#fixesList input[type="checkbox"][data-fix]').forEach(c=>selected[c.dataset.fix]=c.checked);
-  const values={title:$('titleValue')?.value||'',description:$('descriptionValue')?.value||''};
-  afterHTML=applyTransforms(currentHTML,selected,values);afterReport=analyzeHTML(afterHTML);
+  const deferIdx=new Set([...document.querySelectorAll('#fixesList input[data-defer]')].filter(c=>c.checked).map(c=>Number(c.dataset.defer)));
+  const values={title:$('titleValue')?.value||'',description:$('descriptionValue')?.value||'',deferIdx};
+  const btn=$('applyFixesBtn');btn.disabled=true;
+  try{afterHTML=applyTransforms(currentHTML,selected,values);afterReport=await analyzePage(afterHTML,currentBaseUrl);}finally{btn.disabled=false;}
   $('beforePreview').textContent=currentHTML;$('afterPreview').textContent=afterHTML;
   $('beforeScore').textContent=currentReport.score;$('afterScore').textContent=afterReport.score;
   const beforeKeys=new Set(currentReport.issues.map(i=>i.key)),afterKeys=new Set(afterReport.issues.map(i=>i.key));
@@ -293,8 +524,8 @@ function applyFixes(){
 }
 function resetFixes(){if(!currentReport)return;afterHTML='';afterReport=null;populateFixes(currentReport);$('afterReport').classList.add('hidden');$('downloadHtmlBtn').disabled=true;notify('Fix selections reset.');}
 function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);}
-function exportCSV(){if(!currentReport)return;const rows=[['Check','Category','Severity','Status','Details'],...currentReport.checks.map(c=>[c.title,c.category,c.severity,c.pass?'PASS':'REVIEW',c.detail])];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('website-quality-audit.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
-function exportJSON(){if(!currentReport)return;download('website-quality-audit.json',JSON.stringify({generatedAt:new Date().toISOString(),sourceType:'public website page source',score:currentReport.score,counts:currentReport.counts,checks:currentReport.checks,issues:currentReport.issues},null,2),'application/json');}
+function exportCSV(){if(!currentReport)return;const rows=[['Check','Category','Severity','Status','Details'],...currentReport.checks.map(c=>[c.title,c.category,c.severity,c.status==='review'?'MANUAL CHECK':c.pass?'PASS':'REVIEW',c.detail])];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('website-quality-audit.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
+function exportJSON(){if(!currentReport)return;download('website-quality-audit.json',JSON.stringify({generatedAt:new Date().toISOString(),sourceType:currentBaseUrl?'public website page source':'pasted or uploaded HTML',url:currentBaseUrl||null,layoutRendered:!!currentReport.layoutRendered,score:currentReport.score,counts:currentReport.counts,checks:currentReport.checks,issues:currentReport.issues},null,2),'application/json');}
 
 let lastAuditedUrl='';
 function safePublicUrl(value){
@@ -361,9 +592,9 @@ async function auditWebsiteUrl(){
     $('liveMeta').textContent='PageSpeed audit could not be completed for '+url;$('liveTag').textContent='PageSpeed unavailable';$('liveScores').innerHTML='<div class="note" style="grid-column:1/-1">'+esc(err?.message||'Google PageSpeed request failed.')+'</div>';$('liveVitals').innerHTML='';$('liveFindings').innerHTML='<div class="empty">No Lighthouse results were available for this attempt.</div>';$('openPageSpeedBtn').disabled=false;$('openPageSpeedBtn').onclick=()=>window.open('https://pagespeed.web.dev/analysis?url='+encodeURIComponent(url),'_blank','noopener');$('openTargetBtn').disabled=false;$('openTargetBtn').onclick=()=>window.open(url,'_blank','noopener');
     return {status:'rejected',reason:err};
   });
-  const sourcePromise=fetchPageHTML(url).then(markup=>{
+  const sourcePromise=fetchPageHTML(url).then(async markup=>{
     activeFilter='all';document.querySelectorAll('.filter').forEach(f=>f.classList.toggle('active',f.dataset.filter==='all'));
-    analyzeCurrent(markup);$('auditMeta').textContent=currentReport?currentReport.checks.length+' rules evaluated':'13 rules evaluated';
+    await analyzeCurrent(markup,url);
     $('liveSourceNote').textContent='Additional quality checks were run against the retrieved page source. JavaScript interactions, external assets and authenticated areas may not be fully represented.';
     return {status:'fulfilled',value:markup};
   }).catch(err=>{
@@ -384,7 +615,23 @@ $('clearUrlBtn').addEventListener('click',()=>{$('websiteUrl').value='';$('urlSt
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchTab(t.dataset.tab)));
 document.querySelectorAll('.filter').forEach(f=>f.addEventListener('click',()=>{activeFilter=f.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===f));if(currentReport)renderIssues(currentReport);}));
 $('applyFixesBtn').addEventListener('click',applyFixes);$('resetFixesBtn').addEventListener('click',resetFixes);$('downloadHtmlBtn').addEventListener('click',()=>{if(afterHTML)download('website-quality-inspector-repaired.html',afterHTML,'text/html;charset=utf-8')});$('exportAuditBtn').addEventListener('click',exportCSV);$('reportJsonBtn').addEventListener('click',exportJSON);
-// The initial report stays empty until a public website URL is audited.
+// ----- Paste / upload HTML -----
+async function analyzePasted(){
+  const html=$('sourceInput').value;
+  if(!html.trim()){notify('Paste some HTML or upload a file first.');return;}
+  if(html.length>3500000){notify('The HTML is larger than the 3.5 MB limit.');return;}
+  const btn=$('analyzeSourceBtn');btn.disabled=true;btn.textContent='Analysing…';
+  $('livePanel').classList.add('hidden');
+  activeFilter='all';document.querySelectorAll('.filter').forEach(f=>f.classList.toggle('active',f.dataset.filter==='all'));
+  try{await analyzeCurrent(html,'');notify('Audit complete: '+currentReport.checks.length+' rules evaluated.');$('reportPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+  finally{btn.disabled=false;btn.textContent='Analyse HTML';}
+}
+$('analyzeSourceBtn').addEventListener('click',analyzePasted);
+$('uploadSourceBtn').addEventListener('click',()=>$('sourceFile').click());
+$('sourceFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3500000){notify('The file is larger than the 3.5 MB limit.');return;}$('sourceInput').value=await f.text();e.target.value='';analyzePasted();});
+$('loadSampleBtn').addEventListener('click',()=>{$('sourceInput').value=$('demoSample').textContent.trim()+'\n';analyzePasted();});
+$('clearSourceBtn').addEventListener('click',()=>{$('sourceInput').value='';});
+// The initial report stays empty until a URL or HTML source is audited.
 </script>
 </body>
 </html>
