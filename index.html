@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#f3f6f8;--surface:#fff;--ink:#142537;--muted:#66788a;--line:#dbe4eb;--blue:#2356d8;--blue2:#eaf0ff;--teal:#007f73;--teal2:#e0f5f1;--red:#bd3434;--red2:#fff0f0;--amber:#a96600;--amber2:#fff5df;--green:#18784f;--green2:#e6f7ee;--shadow:0 10px 28px rgba(31,54,78,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9cb6ff;outline-offset:2px}.wrap{max-width:1380px;margin:0 auto;padding:0 24px 42px} .topbar{display:flex;align-items:center;justify-content:center;padding:23px 0 20px;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;justify-content:center;width:100%;text-align:center}.brandname{font-size:20px;font-weight:850;letter-spacing:-.45px}.brandname span{color:var(--blue)}.hero{display:flex;justify-content:center;align-items:center;padding:34px 0 28px;text-align:center}.hero-intro{max-width:760px;margin:0 auto}.hero h1{font-size:35px;line-height:1.12;letter-spacing:-1.2px;margin:0 0 13px}.hero .what-title{font-size:13px;letter-spacing:.1px;margin:0 0 5px;font-weight:800;color:var(--ink)}.hero p{color:var(--muted);max-width:700px;margin:0 auto;font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:minmax(330px,.88fr) minmax(0,1.55fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}.panelhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panelhead h2{font-size:14px;margin:0;font-weight:850;letter-spacing:-.2px}.panelhead p{margin:4px 0 0;color:var(--muted);font-size:11px}.step{height:25px;min-width:25px;display:grid;place-items:center;border-radius:8px;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:900}.panelbody{padding:17px 18px}.fieldnote{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:9px;font-size:11px;font-weight:800;transition:transform .15s,box-shadow .15s}.btn:hover{box-shadow:0 4px 12px #21375114;transform:translateY(-1px)}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.subtle{background:#f8fafc}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.inputrow{display:flex;gap:8px;align-items:center}.inputrow .btn{flex:1}.smalltag{display:inline-flex;align-items:center;padding:4px 7px;border-radius:6px;font-size:10px;font-weight:800;background:#f0f4f8;color:#536576}.rightcol{min-width:0}.resultshead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.resultshead .smalltag{background:var(--teal2);color:var(--teal)}.metrics{display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:10px;padding:15px}.metric{border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}.metric.featured{background:linear-gradient(150deg,#eff4ff,#fff);border-color:#c8d6ff}.metric .m-label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.metric .m-value{font-size:29px;font-weight:900;letter-spacing:-1px;margin:7px 0 2px;line-height:1}.metric .m-sub{color:var(--muted);font-size:10px}.scoretrack{height:5px;background:#dce5f0;border-radius:9px;overflow:hidden;margin-top:11px}.scoretrack span{display:block;height:100%;border-radius:9px;background:var(--blue);width:0;transition:width .35s}.metric.count .m-value{font-size:26px}.metric.high .m-value{color:var(--red)}.metric.med .m-value{color:var(--amber)}.metric.pass .m-value{color:var(--green)}.tabs{display:flex;gap:4px;padding:0 15px;border-bottom:1px solid var(--line);overflow:auto}.tab{border:0;background:transparent;color:var(--muted);padding:11px 12px;font-size:11px;font-weight:850;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}.tab.active{color:var(--blue);border-bottom-color:var(--blue)}.pane{padding:16px 17px}.summaryline{font-size:12px;color:var(--muted);margin:0 0 13px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.filter{border:1px solid var(--line);background:white;color:var(--muted);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:800}.filter.active{background:var(--blue2);border-color:#bdccff;color:var(--blue)}.issues{display:grid;gap:9px}.issue{border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:grid;grid-template-columns:29px minmax(0,1fr) auto;gap:10px;align-items:start}.issueicon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f3f6fa;font-size:14px;font-weight:900}.issue.high .issueicon{background:var(--red2);color:var(--red)}.issue.medium .issueicon{background:var(--amber2);color:var(--amber)}.issue.low .issueicon{background:var(--blue2);color:var(--blue)}.issue h3{font-size:12px;margin:0 0 4px;font-weight:850}.issue p{font-size:11px;color:var(--muted);margin:0 0 5px}.suggestion{font-size:10px;color:#344c64;background:#f5f8fb;border-radius:6px;padding:7px 9px;margin-top:8px}.severity{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;border-radius:6px;padding:5px 7px;white-space:nowrap}.severity.high{background:var(--red2);color:var(--red)}.severity.medium{background:var(--amber2);color:var(--amber)}.severity.low{background:var(--blue2);color:var(--blue)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.fix-intro{background:var(--teal2);border:1px solid #bee7dc;border-radius:11px;padding:12px 13px;color:#18574e;font-size:11px;margin-bottom:13px}.fix-intro strong{font-size:12px;display:block;margin-bottom:3px}.fixes{display:grid;gap:9px}.fixrow{display:flex;align-items:start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}.fixrow input{margin-top:3px;accent-color:var(--teal);width:15px;height:15px}.fixrow strong{display:block;font-size:11px}.fixrow p{font-size:10px;color:var(--muted);margin:3px 0 0}.fixrow .manual{margin-left:auto;background:var(--amber2);color:var(--amber);font-size:9px;font-weight:850;padding:4px 6px;border-radius:6px;white-space:nowrap}.afterstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}.afterstat{border:1px solid var(--line);border-radius:10px;padding:11px}.afterstat span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;font-weight:850;letter-spacing:.5px}.afterstat strong{font-size:20px;display:block;margin-top:5px;letter-spacing:-.5px}.afterstat .good{color:var(--green)}.previewgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.previewhead{padding:9px 11px;background:#f6f8fb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}.previewhead strong{font-size:10px}.preview pre{margin:0;padding:11px;height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0f1c2c;color:#dce8f5;font:10px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}.note{border:1px solid var(--line);background:#f8fafc;border-radius:9px;padding:10px 12px;color:var(--muted);font-size:10px;line-height:1.55;margin-top:12px}.findingtable{width:100%;border-collapse:collapse;font-size:11px}.findingtable th,.findingtable td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px;vertical-align:top}.findingtable th{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.5px}.findingtable tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:3px 7px;border-radius:6px;font-size:9px;font-weight:850}.pill.pass{background:var(--green2);color:var(--green)}.pill.fail{background:var(--red2);color:var(--red)}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:10px;padding:14px 0 0}.foot strong{color:var(--ink)}.toast{position:fixed;bottom:20px;right:20px;z-index:10;background:#142537;color:white;padding:12px 15px;border-radius:10px;box-shadow:0 10px 30px #14253735;font-size:12px;font-weight:750;max-width:360px}.toast.hidden{display:none}
-.sourcearea{width:100%;height:190px;border:1px solid #cbd7e1;border-radius:9px;padding:10px;background:#fbfcfd;color:var(--ink);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}.pill.review{background:var(--amber2);color:var(--amber)}.defer-list{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.defer-list label{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--muted);word-break:break-all}.warnline{font-size:10px;color:var(--amber);margin-top:5px}
+.sourcearea{width:100%;height:190px;border:1px solid #cbd7e1;border-radius:9px;padding:10px;background:#fbfcfd;color:var(--ink);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}.pill.review{background:var(--amber2);color:var(--amber)}.defer-list{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.defer-list label{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--muted);word-break:break-all}.warnline{font-size:10px;color:var(--amber);margin-top:5px}.livevital .pill{margin-top:6px}.co2grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.co2line{font-size:12px;font-weight:750;margin:12px 0 0}@media(max-width:640px){.co2grid{grid-template-columns:1fr}}
 
 .apikey-settings{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.apikey-settings summary{cursor:pointer;color:var(--muted);font-size:11px;font-weight:800}.apikey-body{margin-top:10px;padding:11px;background:#f8fafc;border:1px solid var(--line);border-radius:9px}.apikey-body label{display:block;font-weight:800;font-size:10px;margin-bottom:6px}.apikey-body input{width:100%;border:1px solid #cbd7e1;border-radius:8px;padding:10px;background:#fff;color:var(--ink)}.apikey-body p{font-size:10px;color:var(--muted);line-height:1.5;margin:8px 0}.apikey-body a{font-size:10px;color:var(--blue);font-weight:800}.urlrow{display:flex;gap:8px;align-items:stretch}.urlrow input{flex:1;min-width:0;border:1px solid #cbd7e1;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink)}.urlrow .btn{white-space:nowrap}.urlstatus{display:none;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--muted);background:#f8fafc}.urlstatus.show{display:block}.urlstatus.error{background:var(--red2);border-color:#f2cccc;color:var(--red)}.urlstatus.ok{background:var(--green2);border-color:#c4e8d5;color:var(--green)}.livescores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.livescore{border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.livescore label{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:850;font-size:9px}.livescore strong{font-size:26px;line-height:1.2;display:block;margin-top:6px;letter-spacing:-.7px}.livescore small{font-size:10px;color:var(--muted)}.livescore.good strong{color:var(--green)}.livescore.warn strong{color:var(--amber)}.livescore.bad strong{color:var(--red)}.livevitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.livevital{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px}.livevital span{display:block;font-size:9px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.4px}.livevital strong{display:block;font-size:14px;margin-top:5px;overflow-wrap:anywhere}.livefindings{display:grid;gap:8px;margin-top:10px}.livefinding{border:1px solid var(--line);padding:10px 12px;border-radius:9px}.livefinding strong{font-size:11px;display:block}.livefinding p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.55}.urlscanbutton{margin-top:11px}.urlscanbutton:disabled{opacity:.55}.livefoot{color:var(--muted);font-size:10px;margin-top:10px;line-height:1.5}
 @media(max-width:1000px){.grid{grid-template-columns:1fr}.sourcearea{height:290px}.hero{align-items:start;flex-direction:column}.hero-intro{text-align:center;max-width:760px}.metrics{grid-template-columns:repeat(4,1fr)}.metric.featured{grid-column:span 4}.metric .m-value{font-size:24px}.metric.featured .m-value{font-size:32px}}
@@ -68,6 +68,7 @@
             <tr><td><strong>Accessibility</strong></td><td>Image alt attributes, descriptive link text, form labels, named buttons, text colour contrast (WCAG 2.2 SC 1.4.3), tap target size at 375 px (SC 2.5.8)</td></tr>
             <tr><td><strong>Performance</strong></td><td>Render-blocking scripts in &lt;head&gt;, offscreen images lazy-loaded</td></tr>
             <tr><td><strong>Security</strong></td><td>Safe rel attributes for links opened in a new tab</td></tr>
+            <tr><td><strong>Live URL audit</strong></td><td>Lighthouse mobile scores and lab metrics, real-user Core Web Vitals (CrUX LCP, INP, CLS), page weight and estimated CO₂ per visit (not part of the rule score)</td></tr>
           </tbody></table>
 
         </div>
@@ -79,11 +80,17 @@
         <div class="panelbody">
           <div id="liveScores" class="livescores"></div>
           <div id="liveVitals" class="livevitals"></div>
+          <h3 style="font-size:12px;margin:15px 0 7px">Real-user data (CrUX, 75th percentile)</h3>
+          <div id="liveField"><div class="empty">Real-user data appears after a URL audit.</div></div>
           <h3 style="font-size:12px;margin:15px 0 7px">Highest-priority Lighthouse findings</h3>
           <div id="liveFindings" class="livefindings"><div class="empty">Enter a website URL and run the audit.</div></div>
           <div id="liveSourceNote" class="livefoot"></div>
           <div class="actions"><button class="btn" id="openPageSpeedBtn" disabled>Open Google report</button><button class="btn" id="openTargetBtn" disabled>Open website in new tab</button></div>
         </div>
+      </section>
+      <section class="panel" id="co2Panel">
+        <div class="panelhead"><div><h2>Green Web estimate</h2><p>Page weight and estimated CO₂ per visit</p></div><span class="smalltag" id="co2Tag">URL audit needed</span></div>
+        <div class="panelbody" id="co2Body"><div class="empty">Run a URL audit to estimate page weight and CO₂</div></div>
       </section>
       <section class="panel" id="reportPanel">
         <div class="panelhead"><div class="resultshead"><div><h2>Audit results</h2><p id="auditMeta">18 rules evaluated</p></div></div><span class="smalltag" id="auditTag">Awaiting input</span></div>
@@ -525,7 +532,7 @@ async function applyFixes(){
 function resetFixes(){if(!currentReport)return;afterHTML='';afterReport=null;populateFixes(currentReport);$('afterReport').classList.add('hidden');$('downloadHtmlBtn').disabled=true;notify('Fix selections reset.');}
 function download(name,content,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200);}
 function exportCSV(){if(!currentReport)return;const rows=[['Check','Category','Severity','Status','Details'],...currentReport.checks.map(c=>[c.title,c.category,c.severity,c.status==='review'?'MANUAL CHECK':c.pass?'PASS':'REVIEW',c.detail])];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('website-quality-audit.csv',rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
-function exportJSON(){if(!currentReport)return;download('website-quality-audit.json',JSON.stringify({generatedAt:new Date().toISOString(),sourceType:currentBaseUrl?'public website page source':'pasted or uploaded HTML',url:currentBaseUrl||null,layoutRendered:!!currentReport.layoutRendered,score:currentReport.score,counts:currentReport.counts,checks:currentReport.checks,issues:currentReport.issues},null,2),'application/json');}
+function exportJSON(){if(!currentReport)return;download('website-quality-audit.json',JSON.stringify({generatedAt:new Date().toISOString(),sourceType:currentBaseUrl?'public website page source':'pasted or uploaded HTML',url:currentBaseUrl||null,layoutRendered:!!currentReport.layoutRendered,live:(liveSummary&&currentBaseUrl&&liveSummary.url===currentBaseUrl)?liveSummary:null,score:currentReport.score,counts:currentReport.counts,checks:currentReport.checks,issues:currentReport.issues},null,2),'application/json');}
 
 let lastAuditedUrl='';
 function safePublicUrl(value){
@@ -566,6 +573,71 @@ async function fetchPageHTML(url){
   }catch(e){last=e.name==='AbortError'?'The HTML relay timed out.':(e.message||last);}}
   throw new Error(last);
 }
+// ===== Phase 2: real-user field data (Chrome UX Report, returned inside the PSI response) =====
+const CRUX_METRICS=[
+  {key:'lcp',api:'LARGEST_CONTENTFUL_PAINT_MS',label:'Largest Contentful Paint (LCP)',fmt:v=>v>=1000?(v/1000).toFixed(1)+' s':Math.round(v)+' ms'},
+  {key:'inp',api:'INTERACTION_TO_NEXT_PAINT',label:'Interaction to Next Paint (INP)',fmt:v=>Math.round(v)+' ms'},
+  {key:'cls',api:'CUMULATIVE_LAYOUT_SHIFT_SCORE',label:'Cumulative Layout Shift (CLS)',scale:100,fmt:v=>v.toFixed(2)} // PSI reports the CLS percentile multiplied by 100
+];
+const CRUX_CATEGORY={FAST:{text:'Good',pill:'pass'},AVERAGE:{text:'Needs improvement',pill:'review'},SLOW:{text:'Poor',pill:'fail'}};
+function cruxFromExperience(exp){
+  const out={};let any=false;
+  for(const m of CRUX_METRICS){const e=exp?.metrics?.[m.api];const p=e?.percentile;if(typeof p==='number'&&isFinite(p)){any=true;out[m.key]={value:p/(m.scale||1),category:e.category||null};}else out[m.key]=null;}
+  return any?out:null;
+}
+// Prefers URL-level data, falls back to origin-level, otherwise reports source 'none' (never zeros).
+function extractFieldData(data){
+  const urlExp=data?.loadingExperience,originExp=data?.originLoadingExperience;
+  const u=cruxFromExperience(urlExp);
+  if(u&&!urlExp.origin_fallback)return {source:'url',id:urlExp.id||null,metrics:u};
+  const o=cruxFromExperience(originExp)||(urlExp?.origin_fallback?u:null);
+  if(o)return {source:'origin',id:originExp?.id||urlExp?.id||null,metrics:o};
+  return {source:'none',id:null,metrics:{lcp:null,inp:null,cls:null}};
+}
+function renderFieldData(f){
+  const box=$('liveField');
+  if(!f||f.source==='none'){box.innerHTML='<div class="empty">Not enough real-user data for this URL</div>';return;}
+  const label=f.source==='url'?'URL-level data (this exact page)':'Origin-level data (the whole site, because there is not enough data for this exact URL)';
+  box.innerHTML='<p class="fieldnote" style="margin:0 0 8px">Source: <strong>'+esc(label)+'</strong> · Chrome UX Report, 75th percentile of real Chrome visits</p><div class="livevitals">'+CRUX_METRICS.map(m=>{
+    const v=f.metrics[m.key];
+    if(!v)return `<div class="livevital"><span>${esc(m.label)}</span><strong>Not enough data</strong></div>`;
+    const c=CRUX_CATEGORY[v.category];
+    return `<div class="livevital"><span>${esc(m.label)}</span><strong>${esc(m.fmt(v.value))}</strong><span class="pill ${c?c.pill:''}">${esc(c?c.text:'No category returned')}</span></div>`;
+  }).join('')+'</div>';
+}
+
+// ===== Phase 3: page weight and CO2 estimate (Sustainable Web Design model via @tgwf/co2) =====
+const CO2_VERSION='0.19.0';
+const CO2_URL='https://cdn.jsdelivr.net/npm/@tgwf/co2@'+CO2_VERSION+'/dist/esm/co2.js';
+let co2Promise=null;
+function loadCo2(){
+  if(!co2Promise)co2Promise=import(CO2_URL).then(m=>{const C=m.default||m.co2;return new C({model:'swd',version:4});}).catch(e=>{co2Promise=null;throw e;});
+  return co2Promise;
+}
+function extractPageWeight(data){const b=data?.lighthouseResult?.audits?.['total-byte-weight']?.numericValue;return typeof b==='number'&&isFinite(b)&&b>=0?b:null;}
+function formatBytes(b){return b>=1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB';}
+function formatGrams(g){return g>=10?g.toFixed(1):g.toFixed(2);}
+async function estimateCo2(bytes){
+  const c=await loadCo2();const g=c.perVisit(bytes);
+  if(typeof g!=='number'||!isFinite(g))throw new Error('The CO2 library returned no number.');
+  return {grams:g,per10kVisitsKg:g*10000/1000,model:'Sustainable Web Design v4',library:'@tgwf/co2 '+CO2_VERSION};
+}
+function setCo2Idle(){$('co2Tag').textContent='URL audit needed';$('co2Body').innerHTML='<div class="empty">Run a URL audit to estimate page weight and CO₂</div>';}
+async function renderCo2Panel(bytes,summary){
+  const body=$('co2Body'),tag=$('co2Tag');
+  if(bytes==null){tag.textContent='Unavailable';body.innerHTML='<div class="empty">Lighthouse did not report the total transfer size for this page, so the CO₂ cannot be estimated.</div>';return;}
+  tag.textContent='Estimating…';
+  let r=null,err=null;try{r=await estimateCo2(bytes);}catch(e){err=e;}
+  if(summary!==liveSummary)return; // a newer audit replaced this one
+  const weight='<div class="livevital"><span>Page weight (transfer size)</span><strong>'+esc(formatBytes(bytes))+'</strong></div>';
+  if(err){tag.textContent='CO₂ unavailable';body.innerHTML='<div class="co2grid">'+weight+'</div><div class="note">The CO₂ library (@tgwf/co2 '+CO2_VERSION+' from jsDelivr) could not be loaded, so only the page weight is shown. Check your connection and run the audit again.</div>';return;}
+  summary.co2=r;
+  tag.textContent='Estimate';
+  body.innerHTML='<div class="co2grid">'+weight+'<div class="livevital"><span>CO₂ per visit</span><strong>'+esc(formatGrams(r.grams))+' g</strong></div><div class="livevital"><span>Per 10,000 visits</span><strong>'+esc(r.per10kVisitsKg.toFixed(2))+' kg</strong></div></div>'
+   +'<p class="co2line">'+esc(formatGrams(r.grams))+' g per visit ≈ '+esc(r.per10kVisitsKg.toFixed(2))+' kg per 10,000 visits</p>'
+   +'<div class="note">This is an estimate, not a measurement. Model: '+esc(r.model)+' ('+esc(r.library)+'), applied to the total transfer size Lighthouse measured on a mobile first visit. It assumes average grid electricity (no green-hosting check) and ignores caching, so real emissions vary.</div>';
+}
+let liveSummary=null;
 function renderPageSpeed(data,url){
   const lr=data.lighthouseResult;const cats=lr.categories||{};const pairs=[['Performance',cats.performance?.score],['Accessibility',cats.accessibility?.score],['Best practices',cats['best-practices']?.score],['SEO',cats.seo?.score]];
   $('liveScores').innerHTML=pairs.map(([name,val])=>`<div class="livescore ${scoreClass(val)}"><label>${esc(name)}</label><strong>${metricDisplay(val)}</strong><small>${val==null?'No score returned':val>=.9?'Good':val>=.5?'Needs improvement':'Poor'} · /100</small></div>`).join('');
@@ -578,18 +650,22 @@ function renderPageSpeed(data,url){
   $('liveTag').textContent='Lighthouse mobile';$('openPageSpeedBtn').disabled=false;$('openTargetBtn').disabled=false;
   $('openPageSpeedBtn').onclick=()=>window.open('https://pagespeed.web.dev/analysis?url='+encodeURIComponent(url),'_blank','noopener');
   $('openTargetBtn').onclick=()=>window.open(url,'_blank','noopener');
+  const field=extractFieldData(data),bytes=extractPageWeight(data);
+  renderFieldData(field);
+  const summary=liveSummary={url,auditedAt:lr.fetchTime||new Date().toISOString(),lighthouse:Object.fromEntries(pairs.map(([n,v])=>[n,v==null?null:Math.round(v*100)])),fieldData:field,pageWeight:bytes==null?null:{bytes:Math.round(bytes),kb:Math.round(bytes/1024)},co2:null};
+  renderCo2Panel(bytes,summary);
 }
 async function auditWebsiteUrl(){
   const btn=$('auditUrlBtn');if(btn.disabled)return;
   let url;try{url=safePublicUrl($('websiteUrl').value);}catch(e){setUrlStatus(e.message,'error');return;}
-  btn.disabled=true;btn.textContent='Auditing…';$('livePanel').classList.remove('hidden');$('liveMeta').textContent='Scanning '+url;$('liveTag').textContent='In progress';$('liveScores').innerHTML='<div class="empty" style="grid-column:1/-1">Running Google Lighthouse on mobile… This can take up to a minute.</div>';$('liveVitals').innerHTML='';$('liveFindings').innerHTML='<div class="empty">Collecting live audit results…</div>';$('liveSourceNote').textContent='Checking available page details alongside the mobile Lighthouse audit.';setUrlStatus('Audit started. Mobile Lighthouse and additional quality checks are running.','');
+  btn.disabled=true;btn.textContent='Auditing…';$('livePanel').classList.remove('hidden');$('liveMeta').textContent='Scanning '+url;$('liveTag').textContent='In progress';$('liveScores').innerHTML='<div class="empty" style="grid-column:1/-1">Running Google Lighthouse on mobile… This can take up to a minute.</div>';$('liveVitals').innerHTML='';$('liveField').innerHTML='<div class="empty">Collecting real-user data…</div>';liveSummary=null;$('co2Tag').textContent='Measuring…';$('co2Body').innerHTML='<div class="empty">Measuring page weight…</div>';$('liveFindings').innerHTML='<div class="empty">Collecting live audit results…</div>';$('liveSourceNote').textContent='Checking available page details alongside the mobile Lighthouse audit.';setUrlStatus('Audit started. Mobile Lighthouse and additional quality checks are running.','');
   lastAuditedUrl=url;
   const psiPromise=runPageSpeed(url).then(data=>{
     renderPageSpeed(data,url);
     setUrlStatus('Google Lighthouse results arrived; source inspection may still be running.','');
     return {status:'fulfilled',value:data};
   }).catch(err=>{
-    $('liveMeta').textContent='PageSpeed audit could not be completed for '+url;$('liveTag').textContent='PageSpeed unavailable';$('liveScores').innerHTML='<div class="note" style="grid-column:1/-1">'+esc(err?.message||'Google PageSpeed request failed.')+'</div>';$('liveVitals').innerHTML='';$('liveFindings').innerHTML='<div class="empty">No Lighthouse results were available for this attempt.</div>';$('openPageSpeedBtn').disabled=false;$('openPageSpeedBtn').onclick=()=>window.open('https://pagespeed.web.dev/analysis?url='+encodeURIComponent(url),'_blank','noopener');$('openTargetBtn').disabled=false;$('openTargetBtn').onclick=()=>window.open(url,'_blank','noopener');
+    $('liveMeta').textContent='PageSpeed audit could not be completed for '+url;$('liveTag').textContent='PageSpeed unavailable';$('liveScores').innerHTML='<div class="note" style="grid-column:1/-1">'+esc(err?.message||'Google PageSpeed request failed.')+'</div>';$('liveVitals').innerHTML='';$('liveField').innerHTML='<div class="empty">Real-user data needs a successful PageSpeed run.</div>';liveSummary=null;$('co2Tag').textContent='Unavailable';$('co2Body').innerHTML='<div class="empty">Page weight and CO₂ need a successful PageSpeed run for this URL.</div>';$('liveFindings').innerHTML='<div class="empty">No Lighthouse results were available for this attempt.</div>';$('openPageSpeedBtn').disabled=false;$('openPageSpeedBtn').onclick=()=>window.open('https://pagespeed.web.dev/analysis?url='+encodeURIComponent(url),'_blank','noopener');$('openTargetBtn').disabled=false;$('openTargetBtn').onclick=()=>window.open(url,'_blank','noopener');
     return {status:'rejected',reason:err};
   });
   const sourcePromise=fetchPageHTML(url).then(async markup=>{
@@ -621,7 +697,7 @@ async function analyzePasted(){
   if(!html.trim()){notify('Paste some HTML or upload a file first.');return;}
   if(html.length>3500000){notify('The HTML is larger than the 3.5 MB limit.');return;}
   const btn=$('analyzeSourceBtn');btn.disabled=true;btn.textContent='Analysing…';
-  $('livePanel').classList.add('hidden');
+  $('livePanel').classList.add('hidden');liveSummary=null;setCo2Idle();
   activeFilter='all';document.querySelectorAll('.filter').forEach(f=>f.classList.toggle('active',f.dataset.filter==='all'));
   try{await analyzeCurrent(html,'');notify('Audit complete: '+currentReport.checks.length+' rules evaluated.');$('reportPanel').scrollIntoView({behavior:'smooth',block:'start'});}
   finally{btn.disabled=false;btn.textContent='Analyse HTML';}

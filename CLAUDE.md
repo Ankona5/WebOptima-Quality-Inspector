@@ -43,6 +43,8 @@ The two live requests run in parallel. Each one fails independently and reports 
 | `runPageSpeed(url)` | PSI v5, mobile, 4 categories, optional key from `#pageSpeedApiKey`, 80 s timeout. |
 | `fetchPageHTML(url)` | Tries cors.tools, then allorigins, with a 22 s timeout each and sanity checks on the HTML. |
 | `renderPageSpeed(data, url)` | Shows 4 category scores, 6 lab metrics and the 8 lowest-scoring audits. |
+| `extractFieldData(data)` / `renderFieldData(f)` | Phase 2. Real-user CrUX data from the PSI response: URL-level if present (and not `origin_fallback`), else origin-level, else `source:'none'` ("Not enough real-user data for this URL"). Categories come from PSI (FAST/AVERAGE/SLOW → Good/Needs improvement/Poor). CLS percentile is PSI's value ÷ 100. |
+| `extractPageWeight(data)` / `estimateCo2(bytes)` / `renderCo2Panel()` | Phase 3. Bytes come from the `total-byte-weight` audit. `@tgwf/co2` 0.19.0 is dynamically imported from jsDelivr (`dist/esm/co2.js`), `new CO2({model:'swd',version:4}).perVisit(bytes)`. If the CDN fails, the page weight is still shown. `liveSummary` holds the live results and is included in the JSON export (`live`). |
 | `safePublicUrl(value)` | Rejects private, local and credentialed URLs. |
 
 Phase 1 added 5 checks (18 total): contrast, tapTargets, imageDimensions (all measured in the iframe, no auto-fix), renderBlocking (fix `deferScripts`, off by default, per-script selection) and lazyImages (fix `lazyImages`).
@@ -57,6 +59,7 @@ The manual (no auto-fix) checks are imageAlt, linkNames and uniqueIds.
   It then prints the scores and fails if any baseline check changed or the page logged a console error.
   Use `--write-baseline` to re-record, but only when a change to an old check is intended.
 - `node tests/phase1-checks.mjs` tests the five new checks and both new fixes against `tests/fixtures/phase1-checks.html`; `node tests/ui-smoke.mjs [dir]` clicks through the paste panel (optional screenshots).
+- `node tests/phase23.mjs [dir]` tests Phases 2 and 3 in the browser with mocked network (synthetic PSI JSON, relay serving the fixture, and the genuine `@tgwf/co2` files from npm served at the jsDelivr URL; it compares the displayed CO₂ with the library's own result). It downloads the package to the OS temp dir on first run.
 - Baseline (`tests/baseline.json`) is the **original 13 checks**: 31 → 86, 10 resolved, 2 remaining (imageAlt, linkNames). With all 18 checks the fixture scores **23 → 78** (10 resolved, 4 remaining: the 2 above plus imageDimensions and tapTargets); the 8-point drop is exactly the two new medium findings.
 - The runner needs Playwright (`npm i playwright` locally; it is preinstalled in the cloud container).
 
