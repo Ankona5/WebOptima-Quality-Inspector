@@ -1,0 +1,186 @@
+{
+  "before": {
+    "score": 31,
+    "counts": {
+      "high": 7,
+      "medium": 5,
+      "low": 0,
+      "pass": 1
+    },
+    "checks": [
+      {
+        "key": "lang",
+        "pass": false,
+        "severity": "high",
+        "detail": "The <html> element has no lang attribute, which makes language selection less reliable for assistive technology and search systems."
+      },
+      {
+        "key": "title",
+        "pass": false,
+        "severity": "high",
+        "detail": "The document title is missing or empty. Add a concise title that explains the page purpose."
+      },
+      {
+        "key": "description",
+        "pass": false,
+        "severity": "medium",
+        "detail": "No meta description is present."
+      },
+      {
+        "key": "viewport",
+        "pass": false,
+        "severity": "medium",
+        "detail": "The page is missing a standard mobile viewport declaration."
+      },
+      {
+        "key": "h1",
+        "pass": false,
+        "severity": "high",
+        "detail": "No H1 heading found. Give the page a clear primary heading."
+      },
+      {
+        "key": "headingHierarchy",
+        "pass": false,
+        "severity": "medium",
+        "detail": "First heading is H2; page structure should start with an H1."
+      },
+      {
+        "key": "imageAlt",
+        "pass": false,
+        "severity": "high",
+        "detail": "1 of 2 images are missing an alt attribute. Review each image: describe meaningful images and use alt=\"\" for decorative ones."
+      },
+      {
+        "key": "linkNames",
+        "pass": false,
+        "severity": "high",
+        "detail": "2 link(s) have no text or accessible name. Add descriptive link text or an aria-label."
+      },
+      {
+        "key": "genericLinks",
+        "pass": false,
+        "severity": "medium",
+        "detail": "1 link(s) use generic labels such as “Click here” or “Read more”. Use text that explains the destination."
+      },
+      {
+        "key": "formLabels",
+        "pass": false,
+        "severity": "high",
+        "detail": "2 form control(s) lack a programmatic label. A placeholder alone is not a reliable label."
+      },
+      {
+        "key": "buttonNames",
+        "pass": false,
+        "severity": "high",
+        "detail": "1 button(s) have no text label or accessible name."
+      },
+      {
+        "key": "safeBlankLinks",
+        "pass": false,
+        "severity": "medium",
+        "detail": "1 link(s) open new tabs without rel=\"noopener noreferrer\"."
+      },
+      {
+        "key": "uniqueIds",
+        "pass": true,
+        "severity": "medium",
+        "detail": "No duplicate IDs detected."
+      }
+    ]
+  },
+  "after": {
+    "score": 86,
+    "counts": {
+      "high": 2,
+      "medium": 0,
+      "low": 0,
+      "pass": 11
+    },
+    "checks": [
+      {
+        "key": "lang",
+        "pass": true,
+        "severity": "high",
+        "detail": "Language is set to “en”."
+      },
+      {
+        "key": "title",
+        "pass": true,
+        "severity": "high",
+        "detail": "A document title is present (40 characters)."
+      },
+      {
+        "key": "description",
+        "pass": true,
+        "severity": "low",
+        "detail": "Description length is 150 characters."
+      },
+      {
+        "key": "viewport",
+        "pass": true,
+        "severity": "medium",
+        "detail": "Viewport value: width=device-width, initial-scale=1."
+      },
+      {
+        "key": "h1",
+        "pass": true,
+        "severity": "high",
+        "detail": "Exactly one H1 heading is present."
+      },
+      {
+        "key": "headingHierarchy",
+        "pass": true,
+        "severity": "medium",
+        "detail": "No skipped heading levels detected."
+      },
+      {
+        "key": "imageAlt",
+        "pass": false,
+        "severity": "high",
+        "detail": "1 of 2 images are missing an alt attribute. Review each image: describe meaningful images and use alt=\"\" for decorative ones."
+      },
+      {
+        "key": "linkNames",
+        "pass": false,
+        "severity": "high",
+        "detail": "2 link(s) have no text or accessible name. Add descriptive link text or an aria-label."
+      },
+      {
+        "key": "genericLinks",
+        "pass": true,
+        "severity": "medium",
+        "detail": "No common generic link labels detected."
+      },
+      {
+        "key": "formLabels",
+        "pass": true,
+        "severity": "high",
+        "detail": "All inspected form controls have a programmatic label."
+      },
+      {
+        "key": "buttonNames",
+        "pass": true,
+        "severity": "high",
+        "detail": "All buttons have accessible names."
+      },
+      {
+        "key": "safeBlankLinks",
+        "pass": true,
+        "severity": "medium",
+        "detail": "All links with target=\"_blank\" have a safe rel attribute, or none are present."
+      },
+      {
+        "key": "uniqueIds",
+        "pass": true,
+        "severity": "medium",
+        "detail": "No duplicate IDs detected."
+      }
+    ]
+  },
+  "ui": {
+    "beforeScore": "31",
+    "afterScore": "86",
+    "resolved": "10",
+    "remaining": "2"
+  }
+}
