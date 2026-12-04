@@ -1,0 +1,33 @@
+# Our university (SMU / SMIT)
+https://www.smu.edu.in/
+https://www.smu.edu.in/smit.html
+https://vidya.smu.edu.in/
+# Other Indian universities and institutes
+https://www.iitb.ac.in/
+https://home.iitd.ac.in/
+https://www.iitg.ac.in/
+https://iisc.ac.in/
+https://www.bits-pilani.ac.in/
+https://manipal.edu/
+https://vit.ac.in/
+https://www.du.ac.in/
+https://www.jnu.ac.in/
+https://cus.ac.in/
+https://nitsikkim.ac.in/
+https://www.amity.edu/
+# Indian government and education bodies
+https://www.india.gov.in/
+https://www.mygov.in/
+https://www.digilocker.gov.in/
+https://dot.gov.in/
+https://www.tec.gov.in/
+https://sikkim.gov.in/
+https://uidai.gov.in/
+https://www.aicte-india.org/
+https://www.ugc.gov.in/
+https://www.nirfindia.org/
+# Reference sites (well-optimised baselines)
+https://www.gov.uk/
+https://en.wikipedia.org/wiki/Web_accessibility
+https://web.dev/
+https://www.w3.org/WAI/
