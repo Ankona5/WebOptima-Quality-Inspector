@@ -62,6 +62,7 @@ The manual (no auto-fix) checks are imageAlt, linkNames and uniqueIds.
 - `node tests/phase1-checks.mjs` tests the five new checks and both new fixes against `tests/fixtures/phase1-checks.html`; `node tests/ui-smoke.mjs [dir]` clicks through the paste panel (optional screenshots).
 - `node tests/phase23.mjs [dir]` tests Phases 2 and 3 in the browser with mocked network (synthetic PSI JSON, relay serving the fixture, and the genuine `@tgwf/co2` files from npm served at the jsDelivr URL; it compares the displayed CO₂ with the library's own result). It downloads the package to the OS temp dir on first run.
 - `node tests/phase4.mjs [dir]` tests batch mode (sequential calls, spacing, retry, relay/PSI failures kept as rows, invalid lines, 30-URL cap, Stop, CSV/JSON) with mocked network.
+- `node tests/phase56.mjs [dir]` tests the benchmark copy, CSV comparison (`benchmark/compare.mjs`, `benchmark/choose-sites.mjs`) and the Phase 6 content tab (`analyzeContent`, informational, not scored).
 - Baseline (`tests/baseline.json`) is the **original 13 checks**: 31 → 86, 10 resolved, 2 remaining (imageAlt, linkNames). With all 18 checks the fixture scores **23 → 78** (10 resolved, 4 remaining: the 2 above plus imageDimensions and tapTargets); the 8-point drop is exactly the two new medium findings.
 - The runner needs Playwright (`npm i playwright` locally; it is preinstalled in the cloud container).
 
