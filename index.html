@@ -141,7 +141,7 @@
   </div>
 
   <section class="panel" id="batchPanel">
-    <div class="panelhead"><div><h2>Batch audit</h2><p>Benchmark up to 30 public URLs, one at a time. PageSpeed calls are spaced at least 2 seconds apart and a failed call is retried once.</p></div><span class="smalltag" id="batchTag">Idle</span></div>
+    <div class="panelhead"><div><h2>Batch audit</h2><p>Benchmark up to 30 public URLs. With an API key, 4 URLs are audited at the same time (one at a time without a key); PageSpeed calls start at least 2 seconds apart, each is capped at 60 seconds, and a failed call is retried once.</p></div><span class="smalltag" id="batchTag">Idle</span></div>
     <div class="panelbody">
       <div class="batchtop">
         <div>
@@ -653,28 +653,43 @@ function scoreClass(v){if(v===null||v===undefined)return '';return v>=.9?'good':
 function metricDisplay(v){return v===null||v===undefined?'N/A':String(Math.round(v*100));}
 function getAudit(lr,id){return lr?.audits?.[id]||null;}
 async function fetchWithTimeout(url,ms=65000,extSignal=null){const controller=new AbortController();const onAbort=()=>controller.abort();if(extSignal){if(extSignal.aborted)controller.abort();else extSignal.addEventListener('abort',onAbort,{once:true});}const timer=setTimeout(()=>controller.abort(),ms);try{return await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'follow'});}finally{clearTimeout(timer);extSignal?.removeEventListener('abort',onAbort);}}
+// Like fetch, but the timer also covers reading the body, so a server that sends headers and then stalls cannot hang a row.
+async function fetchBody(url,ms,extSignal=null){const controller=new AbortController();const onAbort=()=>controller.abort();if(extSignal){if(extSignal.aborted)controller.abort();else extSignal.addEventListener('abort',onAbort,{once:true});}const timer=setTimeout(()=>controller.abort(),ms);try{const r=await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store',redirect:'follow'});const text=await r.text();return {ok:r.ok,status:r.status,text};}finally{clearTimeout(timer);extSignal?.removeEventListener('abort',onAbort);}}
+const psiCache=new Map(),PSI_CACHE_MS=30*60*1000;   // repeat audits of one URL in the same session answer instantly
 async function runPageSpeed(url,opts={}){
+  if(opts.cache){const hit=psiCache.get(url);if(hit&&Date.now()-hit.t<PSI_CACHE_MS)return hit.data;}
   const api=new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');api.searchParams.set('url',url);api.searchParams.set('strategy','mobile');
   const key=opts.key!==undefined?opts.key:$('pageSpeedApiKey')?.value.trim();if(key)api.searchParams.set('key',key);
   ['PERFORMANCE','ACCESSIBILITY','BEST_PRACTICES','SEO'].forEach(c=>api.searchParams.append('category',c));
-  const r=await fetchWithTimeout(api.href,80000,opts.signal);let data;try{data=await r.json();}catch(e){throw new Error('Google PageSpeed returned an unreadable response.');}
+  const ms=opts.timeoutMs||80000;let r;
+  try{r=await fetchBody(api.href,ms,opts.signal);}
+  catch(e){if(opts.signal?.aborted)throw e;if(e?.name==='AbortError'){const t=new Error('Google PageSpeed did not answer within '+Math.round(ms/1000)+' s.');t.timeout=true;throw t;}throw e;}
+  let data;try{data=JSON.parse(r.text);}catch(e){throw new Error('Google PageSpeed returned an unreadable response.');}
   if(!r.ok||data.error){const raw=data?.error?.message||('PageSpeed API request failed (HTTP '+r.status+').');if(/quota exceeded|queries per day|quota metric|rate.?limit/i.test(raw)&&!key)throw new Error('Google’s shared PageSpeed quota for requests without an API key is exhausted. Open “Google API key (optional)” and add your own restricted key, or click “Open Google report” to run the audit on Google’s website.');if(/api key not valid|invalid api key/i.test(raw))throw new Error('Google rejected this API key. Check that the PageSpeed Insights API is enabled and that the key restrictions allow this site.');if(/referer|referrer|refererNotAllowed/i.test(raw))throw new Error('Google rejected this request because the API key’s website restrictions do not allow this page. Add https://ankona5.github.io/* to its allowed HTTP referrers.');throw new Error(raw+' The service may be busy or rate-limited.');}
-  if(!data.lighthouseResult)throw new Error('Google PageSpeed returned no Lighthouse report for this URL.');return data;
+  if(!data.lighthouseResult)throw new Error('Google PageSpeed returned no Lighthouse report for this URL.');if(opts.cache)psiCache.set(url,{t:Date.now(),data});return data;
 }
 async function fetchPageHTML(url,signal=null){
   const tries=[
     'https://cors.tools/proxy?url='+encodeURIComponent(url),
     'https://api.allorigins.win/raw?url='+encodeURIComponent(url)
-  ];let last='The page source could not be retrieved by the public HTML relay.';
-  for(const proxy of tries){try{
-    const r=await fetchWithTimeout(proxy,22000,signal);if(!r.ok)throw new Error('Relay returned HTTP '+r.status+'.');
-    const body=await r.text();if(!body||body.length<30)throw new Error('The retrieved response was empty.');
+  ];
+  const one=async(proxy,sig)=>{
+    const r=await fetchBody(proxy,22000,sig);if(!r.ok)throw new Error('Relay returned HTTP '+r.status+'.');
+    const body=r.text;if(!body||body.length<30)throw new Error('The retrieved response was empty.');
     if(body.length>3500000)throw new Error('The retrieved page is larger than the 3.5 MB source limit.');
     if(!/<html[\s>]|<!doctype\s+html/i.test(body))throw new Error('The target did not return recognisable HTML (it may be blocked or not a webpage).');
     if(/<title>[^<]*(error|access denied|too many requests)/i.test(body.slice(0,20000))&&body.length<12000)throw new Error('The website returned an error or access-denied page.');
     return body;
-  }catch(e){if(signal?.aborted)throw e;last=e.name==='AbortError'?'The HTML relay timed out.':(e.message||last);}}
-  throw new Error(last);
+  };
+  // Both relays are asked at the same time and the first valid page wins, so a slow or blocked relay no longer adds up to 22 s.
+  const group=new AbortController(),onAbort=()=>group.abort();
+  if(signal){if(signal.aborted)group.abort();else signal.addEventListener('abort',onAbort,{once:true});}
+  try{return await Promise.any(tries.map(p=>one(p,group.signal)));}
+  catch(e){
+    if(signal?.aborted)throw abortError();
+    const errs=(e.errors||[e]).map(x=>x?.name==='AbortError'?'The HTML relay timed out.':(x?.message||'The page source could not be retrieved by the public HTML relay.'));
+    throw new Error(errs[errs.length-1]);
+  }finally{group.abort();signal?.removeEventListener('abort',onAbort);}
 }
 // ===== Phase 2: real-user field data (Chrome UX Report, returned inside the PSI response) =====
 const CRUX_METRICS=[
@@ -761,13 +776,14 @@ function renderPageSpeed(data,url){
 async function auditWebsiteUrl(){
   const btn=$('auditUrlBtn');if(btn.disabled)return;
   let url;try{url=safePublicUrl($('websiteUrl').value);}catch(e){setUrlStatus(e.message,'error');return;}
-  btn.disabled=true;btn.textContent='Auditing…';$('livePanel').classList.remove('hidden');$('liveMeta').textContent='Scanning '+url;$('liveTag').textContent='In progress';$('liveScores').innerHTML='<div class="empty" style="grid-column:1/-1">Running Google Lighthouse on mobile… This can take up to a minute.</div>';$('liveVitals').innerHTML='';$('liveField').innerHTML='<div class="empty">Collecting real-user data…</div>';liveSummary=null;$('co2Tag').textContent='Measuring…';$('co2Body').innerHTML='<div class="empty">Measuring page weight…</div>';$('liveFindings').innerHTML='<div class="empty">Collecting live audit results…</div>';$('liveSourceNote').textContent='Checking available page details alongside the mobile Lighthouse audit.';setUrlStatus('Audit started. Mobile Lighthouse and additional quality checks are running.','');
+  btn.disabled=true;btn.textContent='Auditing…';$('livePanel').classList.remove('hidden');$('liveMeta').textContent='Scanning '+url;$('liveTag').textContent='In progress';$('liveScores').innerHTML='<div class="empty" style="grid-column:1/-1">Quick page checks appear below within a few seconds. Google Lighthouse is still running on mobile (usually 20 to 60 s): <strong id="lhElapsed">0 s</strong></div>';$('liveVitals').innerHTML='';$('liveField').innerHTML='<div class="empty">Collecting real-user data…</div>';liveSummary=null;$('co2Tag').textContent='Measuring…';$('co2Body').innerHTML='<div class="empty">Measuring page weight…</div>';$('liveFindings').innerHTML='<div class="empty">Collecting live audit results…</div>';$('liveSourceNote').textContent='Checking available page details alongside the mobile Lighthouse audit.';setUrlStatus('Audit started. Mobile Lighthouse and additional quality checks are running.','');
   lastAuditedUrl=url;
-  const psiPromise=runPageSpeed(url).then(data=>{
+  let lhSecs=0;const lhTimer=setInterval(()=>{lhSecs++;const el=$('lhElapsed');if(el)el.textContent=lhSecs+' s';},1000);
+  const psiPromise=runPageSpeed(url,{cache:true}).then(data=>{
     renderPageSpeed(data,url);
     setUrlStatus('Google Lighthouse results arrived; source inspection may still be running.','');
     return {status:'fulfilled',value:data};
-  }).catch(err=>{
+  }).finally(()=>clearInterval(lhTimer)).catch(err=>{
     $('liveMeta').textContent='PageSpeed audit could not be completed for '+url;$('liveTag').textContent='PageSpeed unavailable';$('liveScores').innerHTML='<div class="note" style="grid-column:1/-1">'+esc(err?.message||'Google PageSpeed request failed.')+'</div>';$('liveVitals').innerHTML='';$('liveField').innerHTML='<div class="empty">Real-user data needs a successful PageSpeed run.</div>';liveSummary=null;$('co2Tag').textContent='Unavailable';$('co2Body').innerHTML='<div class="empty">Page weight and CO₂ need a successful PageSpeed run for this URL.</div>';$('liveFindings').innerHTML='<div class="empty">No Lighthouse results were available for this attempt.</div>';$('openPageSpeedBtn').disabled=false;$('openPageSpeedBtn').onclick=()=>window.open('https://pagespeed.web.dev/analysis?url='+encodeURIComponent(url),'_blank','noopener');$('openTargetBtn').disabled=false;$('openTargetBtn').onclick=()=>window.open(url,'_blank','noopener');
     return {status:'rejected',reason:err};
   });
@@ -795,12 +811,14 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>swit
 document.querySelectorAll('.filter').forEach(f=>f.addEventListener('click',()=>{activeFilter=f.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===f));if(currentReport)renderIssues(currentReport);}));
 $('applyFixesBtn').addEventListener('click',applyFixes);$('resetFixesBtn').addEventListener('click',resetFixes);$('downloadHtmlBtn').addEventListener('click',()=>{if(afterHTML)download('website-quality-inspector-repaired.html',afterHTML,'text/html;charset=utf-8')});$('exportAuditBtn').addEventListener('click',exportCSV);$('reportJsonBtn').addEventListener('click',exportJSON);
 // ===== Phase 4: batch audit =====
+let BATCH_CONCURRENCY_WITH_KEY=4;  // URLs audited at once when a PSI key is set (without a key the shared quota allows one at a time)
+let BATCH_PSI_TIMEOUT_MS=60000;   // hard cap for one PageSpeed call in batch mode
 let BATCH_DELAY_MS=2000;       // minimum pause between PageSpeed calls (keep >= 2000 to respect PSI rate limits)
 const BATCH_MAX_URLS=30;
 const BATCH_COLUMNS=['url','audited_at','rule_score','rule_high','rule_medium','rule_low','autofixable_findings','failing_checks','lighthouse_performance','lighthouse_accessibility','lighthouse_best_practices','lighthouse_seo','fcp_ms','lcp_ms','tbt_ms','cls','speed_index_ms','tti_ms','crux_source','crux_lcp_ms','crux_lcp_category','crux_inp_ms','crux_inp_category','crux_cls','crux_cls_category','page_weight_kb','co2_g_per_visit','status','error'];
 const BATCH_CRUX_COLS=new Set(['crux_lcp_ms','crux_lcp_category','crux_inp_ms','crux_inp_category','crux_cls','crux_cls_category']);
 const BATCH_NOTEXT_COLS=new Set(['url','audited_at','status','error','crux_source']);
-let batchRows=[],batchRunning=false,batchAbort=null,lastPsiEnd=0;
+let batchRows=[],batchRunning=false,batchAbort=null,lastPsiEnd=0,psiNextSlot=0,batchConcurrency=1;
 function abortError(){return new DOMException('Stopped','AbortError');}
 function sleep(ms,signal){return new Promise((resolve,reject)=>{
   if(signal?.aborted)return reject(abortError());
@@ -808,14 +826,15 @@ function sleep(ms,signal){return new Promise((resolve,reject)=>{
   const t=setTimeout(()=>{signal?.removeEventListener('abort',onAbort);resolve();},ms);
   signal?.addEventListener('abort',onAbort,{once:true});
 });}
-async function psiThrottle(signal){const wait=lastPsiEnd+BATCH_DELAY_MS-Date.now();if(wait>0)await sleep(wait,signal);}
+// Calls start at least BATCH_DELAY_MS apart; with one worker the pause is also kept after the previous call ends.
+async function psiThrottle(signal){let at=Math.max(Date.now(),psiNextSlot);if(batchConcurrency<=1)at=Math.max(at,lastPsiEnd+BATCH_DELAY_MS);psiNextSlot=at+BATCH_DELAY_MS;const wait=at-Date.now();if(wait>0)await sleep(wait,signal);}
 // Sequential PSI call with the mandatory pause before it and one retry after a failure.
 async function psiWithRetry(url,key,signal){
   let lastErr;
   for(let attempt=0;attempt<2;attempt++){
     await psiThrottle(signal);
-    try{return await runPageSpeed(url,{key,signal});}
-    catch(e){if(signal?.aborted)throw e;lastErr=e?.name==='AbortError'?new Error('The PageSpeed request timed out.'):e;}
+    try{return await runPageSpeed(url,{key,signal,timeoutMs:BATCH_PSI_TIMEOUT_MS});}
+    catch(e){if(signal?.aborted)throw e;lastErr=e?.name==='AbortError'?new Error('The PageSpeed request timed out.'):e;if(e?.timeout)break;}   // a timeout is not retried: it would only double the wait
     finally{lastPsiEnd=Date.now();}
   }
   throw lastErr;
@@ -889,18 +908,24 @@ async function startBatch(){
   const key=$('batchApiKey').value.trim()||$('pageSpeedApiKey').value.trim();
   batchRows=new Array(urls.length).fill(null);batchRunning=true;batchAbort=new AbortController();lastPsiEnd=0;
   $('batchStartBtn').disabled=true;$('batchStopBtn').disabled=false;$('batchLoadListBtn').disabled=true;$('auditUrlBtn').disabled=true;$('batchCsvBtn').disabled=true;$('batchJsonBtn').disabled=true;$('batchTag').textContent='Running';
-  let stopped=false;
-  try{
-    for(let i=0;i<urls.length;i++){
-      setBatchProgress('Processing '+(i+1)+' of '+urls.length+': '+urls[i],i/urls.length);
+  let stopped=false,next=0,finished=0;
+  batchConcurrency=key?Math.max(1,BATCH_CONCURRENCY_WITH_KEY):1;psiNextSlot=0;
+  const progress=i=>batchConcurrency===1?setBatchProgress('Processing '+(i+1)+' of '+urls.length+': '+urls[i],finished/urls.length):setBatchProgress('Audited '+finished+' of '+urls.length+' ('+batchConcurrency+' at a time)',finished/urls.length);
+  const worker=async()=>{
+    while(!stopped){
+      const i=next++;if(i>=urls.length)return;
+      progress(i);
       batchRows[i]={...blankRow(urls[i]),status:'running'};renderBatchTable();
       try{batchRows[i]=await auditOneUrl(urls[i],key,batchAbort.signal);}
       catch(e){
-        if(batchAbort.signal.aborted){batchRows[i]={...blankRow(urls[i]),status:'stopped',error:'Stopped by the user before this URL finished.'};stopped=true;break;}
+        if(batchAbort.signal.aborted){batchRows[i]={...blankRow(urls[i]),status:'stopped',error:'Stopped by the user before this URL finished.'};stopped=true;renderBatchTable();return;}
         batchRows[i]={...blankRow(urls[i]),status:'failed',error:'Unexpected error: '+msg(e)};
       }
-      renderBatchTable();
+      finished++;progress(i);renderBatchTable();
     }
+  };
+  try{
+    await Promise.all(Array.from({length:Math.min(batchConcurrency,urls.length)},worker));
   }finally{
     batchRows=batchRows.filter(Boolean);renderBatchTable();
     const ok=batchRows.filter(r=>r.status==='ok').length,part=batchRows.filter(r=>r.status==='partial').length,bad=batchRows.filter(r=>r.status==='failed').length;

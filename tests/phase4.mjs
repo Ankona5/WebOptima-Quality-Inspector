@@ -73,7 +73,8 @@ const check = (name, ok, extra) => { results.push(ok); console.log((ok ? 'ok   '
 const idle = () => page.waitForFunction(() => document.getElementById('batchStartBtn').disabled === false && !/Running/.test(document.getElementById('batchTag').textContent), null, { timeout: 120000 });
 
 check('default minimum PSI delay is at least 2000 ms', (await page.evaluate(() => BATCH_DELAY_MS)) >= 2000);
-await page.evaluate(() => { BATCH_DELAY_MS = 300; });
+check('default batch concurrency with a key is 4 and the PSI cap is 60 s', await page.evaluate(() => BATCH_CONCURRENCY_WITH_KEY === 4 && BATCH_PSI_TIMEOUT_MS === 60000));
+await page.evaluate(() => { BATCH_DELAY_MS = 300; BATCH_CONCURRENCY_WITH_KEY = 1; });
 
 // ---- too many URLs
 await page.fill('#batchUrls', Array.from({ length: 31 }, (_, i) => `https://u${i}.test/`).join('\n'));
@@ -142,6 +143,37 @@ const stopProg = await page.innerText('#batchProgress'), stopTag = await page.in
 await new Promise(r => setTimeout(r, 1500));
 check('Stop ends the batch promptly, marks the unfinished URL and makes no further PSI calls', /Stopped after 1 of 3/.test(stopProg) && stopTag === 'Stopped' && log.length === 1 && /stopped/.test(await page.innerText('#batchBody')), { stopProg, stopTag, calls: log.length });
 check('buttons are usable again after Stop', await page.evaluate(() => !document.getElementById('batchStartBtn').disabled && document.getElementById('batchStopBtn').disabled && !document.getElementById('auditUrlBtn').disabled && !document.getElementById('batchCsvBtn').disabled));
+
+// ---- concurrency (with a key), timeout cap
+await page.evaluate(() => { BATCH_CONCURRENCY_WITH_KEY = 3; });
+log.length = 0; inflight = 0; maxInflight = 0; psiLatency = 700;
+await page.fill('#batchUrls', ['a-url', 'b-origin', 'c-none', 'a-url', 'b-origin', 'c-none'].map((h, i) => `https://${h}.test/?n=${i}`).join('\n'));
+const t0 = Date.now();
+await page.click('#batchStartBtn');
+await idle();
+const dt = Date.now() - t0;
+const starts = log.map(e => e.t0).sort((x, y) => x - y);
+check('with a key, 3 PSI calls run at the same time (never more)', maxInflight === 3, maxInflight);
+check('concurrent PSI calls still start at least the configured delay apart', starts.slice(1).every((t, i) => t - starts[i] >= 270), starts.map(t => t - starts[0]));
+check('6 URLs finish in far less time than one at a time', dt < 6 * (700 + 300) - 800, dt);
+check('all 6 rows are present in order with status ok', /Finished 6 of 6 URL\(s\): 6 complete/.test(await page.innerText('#batchProgress')), await page.innerText('#batchProgress'));
+// no key -> one at a time
+await page.fill('#batchApiKey', '');
+log.length = 0; inflight = 0; maxInflight = 0; psiLatency = 150;
+await page.fill('#batchUrls', 'https://a-url.test/\nhttps://b-origin.test/\nhttps://c-none.test/');
+await page.click('#batchStartBtn');
+await idle();
+check('without a key the batch stays sequential', maxInflight === 1, maxInflight);
+// a PSI call that never answers is cut off by the cap
+await page.evaluate(() => { BATCH_PSI_TIMEOUT_MS = 600; });
+await page.route('https://www.googleapis.com/pagespeedonline/**', async r => { if (/hang\.test/.test(decodeURIComponent(r.request().url()))) await new Promise(res => setTimeout(res, 5000)); await r.fallback(); }, { times: 1 });
+log.length = 0;
+await page.fill('#batchUrls', 'https://hang.test/');
+const th = Date.now();
+await page.click('#batchStartBtn');
+await idle();
+const hangRow = await page.innerText('#batchBody');
+check('a hanging PageSpeed call times out at the cap, is not retried and the row is kept', Date.now() - th < 4000 && /did not answer within/.test(hangRow) && log.length <= 1, { ms: Date.now() - th, calls: log.length, hangRow });
 
 await browser.close();
 // Chromium logs every HTTP 403/500/503 response; those are the failures this test simulates on purpose.
